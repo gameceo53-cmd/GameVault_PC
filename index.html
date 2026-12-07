@@ -521,7 +521,7 @@
   </button>
 
   <div id="chatDrawerBackdrop" onclick="toggleChatDrawer(false)" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50"></div>
-  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[430px] eldorado-black-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[680px] eldorado-black-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b border-white/10 bg-[#080a0e] flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-black border border-emerald-400/40 flex items-center justify-center">
@@ -543,20 +543,61 @@
       <button onclick="toggleChatDrawer(false)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
     </div>
 
-    <div class="px-4 py-2.5 bg-[#0a0d12] border-b border-white/10 text-[11px] flex items-center justify-between gap-2">
+    <div class="px-4 py-2 bg-[#0a0d12] border-b border-white/10 text-[11px] flex items-center justify-between gap-2">
       <span class="text-amber-300 font-medium">2-Day Hold Rule: Need help, swap, or refund? Ask here.</span>
       <button onclick="sendQuickChatPrompt('I want to use my 2-Day Hold window to swap or get help with my game.')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-emerald-300 border border-white/10 shrink-0 cursor-pointer">2-Day Help</button>
     </div>
 
-    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#050608]"></div>
+    <div id="chatSignInGate" class="hidden flex-1 flex-col items-center justify-center p-6 text-center space-y-3 bg-[#050608]">
+      <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-base">
+        GV
+      </div>
+      <div class="space-y-1 max-w-xs">
+        <h3 class="text-sm font-bold text-white">Sign in to start Live Chat</h3>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          New buyers must sign in with Google first so your separate chat thread, avatar, and online status stay linked to your account.
+        </p>
+      </div>
+      <button type="button" onclick="handleGoogleSignIn()" class="gv-sheen px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+        Sign in with Google
+      </button>
+    </div>
 
-    <div class="px-4 py-2 bg-[#080a0e] border-t border-white/10 flex gap-1.5 overflow-x-auto">
+    <div id="chatTwoPanelBody" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-12 bg-[#050608]">
+      <div id="chatThreadSidebar" class="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-white/10 bg-[#07090d] flex flex-col max-h-48 sm:max-h-none">
+        <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <span>Chats &amp; Buyers</span>
+          <span id="threadCountLabel" class="text-emerald-400">1</span>
+        </div>
+        <div id="chatThreadList" class="flex-1 overflow-y-auto divide-y divide-white/5"></div>
+      </div>
+
+      <div class="sm:col-span-7 flex flex-col min-h-0 bg-[#050608]">
+        <div id="activeThreadHeader" class="px-3.5 py-2.5 border-b border-white/10 bg-[#080a0f] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative shrink-0">
+              <div id="activeThreadAvatar" class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold text-xs flex items-center justify-center">G</div>
+              <span id="activeThreadStatusDot" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#080a0f]"></span>
+            </div>
+            <div class="min-w-0">
+              <div id="activeThreadTitle" class="text-xs font-bold text-white truncate">GameVault_PCc</div>
+              <div id="activeThreadPresenceText" class="text-[10px] text-emerald-400 font-medium truncate">Online</div>
+            </div>
+          </div>
+          <span id="activeThreadBadge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300 shrink-0">Thread</span>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#050608]"></div>
+      </div>
+    </div>
+
+    <div id="chatQuickPrompts" class="px-4 py-2 bg-[#080a0e] border-t border-white/10 flex gap-1.5 overflow-x-auto">
       <button onclick="sendQuickChatPrompt('How do I pay $2.99 with Binance or Polygon?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">Payment help?</button>
       <button onclick="sendQuickChatPrompt('Can I test a game for 2 days?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">2-Day Hold?</button>
       <button onclick="sendQuickChatPrompt('Do you charge any 1% buyer commission?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">0% Commission?</button>
     </div>
 
-    <form onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
+    <form id="chatComposerForm" onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
       <div id="chatSenderSwitchRow" class="hidden items-center justify-between text-[11px] text-slate-400 px-1">
         <span>Sending as:</span>
         <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/10">
@@ -824,7 +865,6 @@
       getDocs,
       onSnapshot,
       query,
-      orderBy,
       limit
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
@@ -1098,6 +1138,8 @@
       {
         id: 'welcome-1',
         sender: 'seller',
+        threadId: 'storefront-help',
+        senderName: 'GameVault_PCc',
         text: 'Welcome to GameVault_PCc Live Chat! Ask us about price, payment, 0% commission, or the 2-Day Hold.',
         time: 'Just now',
         createdAt: 0
@@ -1136,9 +1178,14 @@
 
     let chatFirestoreActive = false;
     let chatUnsubscribe = null;
+    let presenceUnsubscribe = null;
+    let presenceHeartbeatTimer = null;
     let chatReady = false;
     let knownChatIds = new Set((messages || []).map(m => m.id));
     let pendingLocalChatIds = new Set();
+    let presenceMap = {};
+    let selectedThreadId = null;
+    let threadUnreadCounts = {};
 
     function loadFromStorage(key, fallback) {
       try {
@@ -1160,6 +1207,71 @@
     function isAdminUser() {
       if (!currentUser || !currentUser.email) return false;
       return currentUser.email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+    }
+
+    function getUserLabel(user) {
+      if (!user) return 'Buyer';
+      return user.displayName || (user.email ? user.email.split('@')[0] : 'Buyer');
+    }
+
+    function getInitialLetter(label) {
+      const ch = String(label || 'B').trim().charAt(0).toUpperCase();
+      return ch || 'B';
+    }
+
+    function isPresenceOnline(uid) {
+      if (!uid) return false;
+      const p = presenceMap[uid];
+      if (!p || p.online === false) return false;
+      const seenMs = normalizeCreatedAt(p.lastSeen);
+      if (!seenMs) return Boolean(p.online);
+      return (Date.now() - seenMs) <= 45000;
+    }
+
+    function formatPresenceText(uid) {
+      if (isPresenceOnline(uid)) return 'Online';
+      const p = presenceMap[uid];
+      const seenMs = normalizeCreatedAt(p?.lastSeen);
+      if (!seenMs) return 'Offline';
+      const mins = Math.max(1, Math.floor((Date.now() - seenMs) / 60000));
+      if (mins < 60) return `Offline • ${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      return `Offline • ${hrs}h ago`;
+    }
+
+    async function writePresence(online) {
+      if (!db || !currentUser || !currentUser.uid) return;
+      try {
+        await setDoc(doc(db, 'chat_presence', currentUser.uid), {
+          uid: currentUser.uid,
+          name: getUserLabel(currentUser),
+          email: currentUser.email || '',
+          photoURL: currentUser.photoURL || '',
+          role: isAdminUser() ? 'admin' : 'buyer',
+          online: Boolean(online),
+          lastSeen: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Presence update note:', err);
+      }
+    }
+
+    function startPresenceHeartbeat() {
+      stopPresenceHeartbeat();
+      if (!currentUser || !currentUser.uid || !db) return;
+      writePresence(true);
+      presenceHeartbeatTimer = setInterval(() => {
+        if (!document.hidden && currentUser) {
+          writePresence(true);
+        }
+      }, 15000);
+    }
+
+    function stopPresenceHeartbeat() {
+      if (presenceHeartbeatTimer) {
+        clearInterval(presenceHeartbeatTimer);
+        presenceHeartbeatTimer = null;
+      }
     }
 
     function updateAuthUI() {
@@ -1197,6 +1309,7 @@
           adminCreateBtn.classList.add('inline-flex');
           chatSenderSwitchRow.classList.remove('hidden');
           chatSenderSwitchRow.classList.add('flex');
+          setChatSenderRole('seller');
         } else {
           roleTag.textContent = 'CUSTOMER';
           roleTag.className = 'text-[9px] font-bold text-slate-400';
@@ -1205,6 +1318,7 @@
           chatSenderSwitchRow.classList.add('hidden');
           chatSenderSwitchRow.classList.remove('flex');
           setChatSenderRole('buyer');
+          selectedThreadId = currentUser.uid;
           closeModal('creatorModal');
         }
       } else {
@@ -1216,10 +1330,34 @@
         chatSenderSwitchRow.classList.add('hidden');
         chatSenderSwitchRow.classList.remove('flex');
         setChatSenderRole('buyer');
+        selectedThreadId = null;
         closeModal('creatorModal');
       }
 
+      updateChatAuthGate();
+      renderMessages();
       renderCatalog();
+    }
+
+    function updateChatAuthGate() {
+      const gate = document.getElementById('chatSignInGate');
+      const body = document.getElementById('chatTwoPanelBody');
+      const prompts = document.getElementById('chatQuickPrompts');
+      const form = document.getElementById('chatComposerForm');
+
+      if (!currentUser) {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        body.classList.add('hidden');
+        prompts.classList.add('hidden');
+        form.classList.add('hidden');
+      } else {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+        body.classList.remove('hidden');
+        prompts.classList.remove('hidden');
+        form.classList.remove('hidden');
+      }
     }
 
     function normalizeCreatedAt(val) {
@@ -1258,6 +1396,22 @@
           const prevEmail = currentUser?.email || null;
           currentUser = user || null;
           updateAuthUI();
+
+          if (currentUser) {
+            startPresenceHeartbeat();
+            setupChatSync();
+            setupPresenceSync();
+          } else {
+            stopPresenceHeartbeat();
+            if (typeof chatUnsubscribe === 'function') {
+              chatUnsubscribe();
+              chatUnsubscribe = null;
+            }
+            if (typeof presenceUnsubscribe === 'function') {
+              presenceUnsubscribe();
+              presenceUnsubscribe = null;
+            }
+          }
 
           if (user && (!initialAuthCheck || user.email !== prevEmail)) {
             showToast(isAdminUser()
@@ -1314,13 +1468,6 @@
           } catch {
             firestoreActive = false;
           }
-
-          try {
-            setupChatSync();
-          } catch (err) {
-            console.warn('Chat sync fallback:', err);
-            chatFirestoreActive = false;
-          }
         } catch {
           db = null;
           firestoreActive = false;
@@ -1337,8 +1484,26 @@
       updateAuthUI();
     }
 
+    function setupPresenceSync() {
+      if (!db || !currentUser) return;
+      if (typeof presenceUnsubscribe === 'function') {
+        presenceUnsubscribe();
+      }
+      const presCol = collection(db, 'chat_presence');
+      presenceUnsubscribe = onSnapshot(presCol, (snapshot) => {
+        const nextMap = {};
+        snapshot.forEach((docSnap) => {
+          nextMap[docSnap.id] = docSnap.data() || {};
+        });
+        presenceMap = nextMap;
+        renderMessages();
+      }, (err) => {
+        console.warn('Presence snapshot note:', err);
+      });
+    }
+
     function setupChatSync() {
-      if (!db) {
+      if (!db || !currentUser) {
         chatFirestoreActive = false;
         return;
       }
@@ -1348,7 +1513,7 @@
       }
 
       const chatCol = collection(db, 'chat_messages');
-      const chatQuery = query(chatCol, limit(300));
+      const chatQuery = query(chatCol, limit(400));
 
       chatUnsubscribe = onSnapshot(chatQuery, (snapshot) => {
         const remoteMsgs = [];
@@ -1360,8 +1525,11 @@
             remoteMsgs.push({
               id: docSnap.id,
               sender: normalizeSenderRole(d),
+              senderId: d.senderId || '',
+              threadId: d.threadId || d.senderId || 'storefront-help',
               senderName: d.senderName || '',
-              threadId: d.threadId || '',
+              senderEmail: d.senderEmail || '',
+              senderPhoto: d.senderPhoto || '',
               text: msgText,
               time: d.time || (ts ? new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now'),
               createdAt: ts
@@ -1394,13 +1562,22 @@
             if (pendingLocalChatIds.has(m.id)) {
               pendingLocalChatIds.delete(m.id);
             } else {
-              playNewMessageSound();
-              newIncomingCount += 1;
+              const tId = m.threadId || m.senderId || 'storefront-help';
+              const isRelevantToUser = isAdminUser() || tId === currentUser.uid;
+              if (isRelevantToUser) {
+                playNewMessageSound();
+                newIncomingCount += 1;
 
-              if (m.sender === 'seller') {
-                addNotification('message', 'New Message from GameVault_PCc', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
-              } else if (isAdminUser() && m.sender === 'buyer') {
-                addNotification('message', 'New Buyer Message', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+                if (isDrawerClosed || selectedThreadId !== tId) {
+                  threadUnreadCounts[tId] = (threadUnreadCounts[tId] || 0) + 1;
+                }
+
+                if (m.sender === 'seller' && !isAdminUser()) {
+                  addNotification('message', 'New Message from GameVault_PCc', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+                } else if (isAdminUser() && m.sender === 'buyer') {
+                  const who = m.senderName || m.senderEmail || 'Buyer';
+                  addNotification('message', `New Message from ${who}`, m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+                }
               }
             }
           }
@@ -1463,6 +1640,8 @@
     async function handleGoogleSignOut() {
       if (!auth) return;
       try {
+        await writePresence(false);
+        stopPresenceHeartbeat();
         await signOut(auth);
         currentUser = null;
         updateAuthUI();
@@ -1948,6 +2127,11 @@
 
     async function confirmOrder() {
       if (!currentCheckoutGame) return;
+      if (!currentUser) {
+        showToast('Please sign in with Google to open your Live Chat order ticket.');
+        toggleChatDrawer(true);
+        return;
+      }
       const tx = document.getElementById('checkoutTxInput').value.trim() || 'Pending TX Verification';
 
       playNewOrderSound();
@@ -1960,7 +2144,8 @@
 
       await pushChatMessage(
         'seller',
-        `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`
+        `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`,
+        currentUser.uid
       );
 
       closeModal('checkoutModal');
@@ -2149,6 +2334,7 @@
         backdrop.classList.remove('hidden');
         document.getElementById('msgUnreadBadge').textContent = '0';
         document.getElementById('msgUnreadBadge').classList.add('hidden');
+        updateChatAuthGate();
         renderMessages();
       } else {
         drawer.classList.add('translate-x-full');
@@ -2173,9 +2359,165 @@
       }
     }
 
+    function buildThreadsList() {
+      const map = new Map();
+
+      messages.forEach((m) => {
+        const tId = m.threadId || m.senderId || 'storefront-help';
+        if (!map.has(tId)) {
+          map.set(tId, {
+            threadId: tId,
+            buyerId: m.sender === 'buyer' ? (m.senderId || tId) : tId,
+            name: m.senderName || (tId === 'storefront-help' ? 'GameVault_PCc' : `Buyer #${tId.slice(0, 5)}`),
+            email: m.senderEmail || '',
+            photo: m.senderPhoto || '',
+            lastText: m.text,
+            lastTime: m.time || '',
+            lastAt: m.createdAt || 0
+          });
+        }
+        const entry = map.get(tId);
+        if ((m.createdAt || 0) >= (entry.lastAt || 0)) {
+          entry.lastText = m.text;
+          entry.lastTime = m.time || '';
+          entry.lastAt = m.createdAt || 0;
+        }
+        if (m.sender === 'buyer') {
+          if (m.senderName) entry.name = m.senderName;
+          if (m.senderEmail) entry.email = m.senderEmail;
+          if (m.senderPhoto) entry.photo = m.senderPhoto;
+          if (m.senderId) entry.buyerId = m.senderId;
+        }
+      });
+
+      if (currentUser && !isAdminUser()) {
+        const myId = currentUser.uid;
+        if (!map.has(myId)) {
+          map.set(myId, {
+            threadId: myId,
+            buyerId: myId,
+            name: getUserLabel(currentUser),
+            email: currentUser.email || '',
+            photo: currentUser.photoURL || '',
+            lastText: 'Start your private chat with GameVault_PCc',
+            lastTime: 'Now',
+            lastAt: Date.now()
+          });
+        }
+      }
+
+      if (isAdminUser() && map.size === 0) {
+        map.set('storefront-help', {
+          threadId: 'storefront-help',
+          buyerId: 'storefront-help',
+          name: 'Storefront Support',
+          email: '',
+          photo: '',
+          lastText: 'Waiting for buyer messages...',
+          lastTime: '',
+          lastAt: 0
+        });
+      }
+
+      const arr = Array.from(map.values());
+      if (!isAdminUser() && currentUser) {
+        return arr.filter(t => t.threadId === currentUser.uid);
+      }
+      return arr.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
+    }
+
+    function selectChatThread(threadId) {
+      selectedThreadId = threadId;
+      threadUnreadCounts[threadId] = 0;
+      renderMessages();
+    }
+
+    function renderAvatarEl(name, photo, sizeCls = 'w-8 h-8', textCls = 'text-xs') {
+      if (photo) {
+        return `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="${sizeCls} rounded-full object-cover border border-white/15 shrink-0" />`;
+      }
+      const initial = getInitialLetter(name);
+      return `<div class="${sizeCls} rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-bold ${textCls} flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>`;
+    }
+
     function renderMessages() {
+      if (!currentUser) return;
+
+      const threads = buildThreadsList();
+      if (!selectedThreadId || !threads.some(t => t.threadId === selectedThreadId)) {
+        selectedThreadId = threads[0]?.threadId || currentUser.uid;
+      }
+
+      const sidebar = document.getElementById('chatThreadSidebar');
+      const threadListEl = document.getElementById('chatThreadList');
+      document.getElementById('threadCountLabel').textContent = String(threads.length);
+
+      if (!isAdminUser() && threads.length <= 1) {
+        sidebar.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('hidden');
+      }
+
+      threadListEl.innerHTML = threads.map((t) => {
+        const isSelected = t.threadId === selectedThreadId;
+        const unread = threadUnreadCounts[t.threadId] || 0;
+        const online = isPresenceOnline(t.buyerId);
+        return `
+          <div class="relative p-2.5 cursor-pointer transition ${isSelected ? 'bg-emerald-500/12 border-l-2 border-emerald-400' : 'hover:bg-white/5'}" onclick="selectChatThread('${escapeAttr(t.threadId)}')">
+            ${unread > 0 ? `
+              <span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-extrabold inline-block mb-1 shadow">
+                ${unread} NEW
+              </span>
+            ` : ''}
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="relative shrink-0">
+                ${renderAvatarEl(t.name, t.photo, 'w-8 h-8', 'text-xs')}
+                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#07090d]"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</span>
+                  <span class="text-[9px] text-slate-500 shrink-0">${escapeHtml(t.lastTime)}</span>
+                </div>
+                <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(t.lastText)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeThread = threads.find(t => t.threadId === selectedThreadId) || {
+        threadId: currentUser.uid,
+        buyerId: currentUser.uid,
+        name: getUserLabel(currentUser),
+        photo: currentUser.photoURL || ''
+      };
+
+      const headerAvatarWrap = document.getElementById('activeThreadAvatar');
+      headerAvatarWrap.outerHTML = `<div id="activeThreadAvatar">${renderAvatarEl(activeThread.name, activeThread.photo, 'w-8 h-8', 'text-xs')}</div>`;
+
+      document.getElementById('activeThreadTitle').textContent = isAdminUser() ? activeThread.name : 'GameVault_PCc';
+      const targetPresenceUid = isAdminUser() ? activeThread.buyerId : null;
+      const isOnline = isAdminUser() ? isPresenceOnline(targetPresenceUid) : true;
+      const statusDot = document.getElementById('activeThreadStatusDot');
+      const statusText = document.getElementById('activeThreadPresenceText');
+      statusDot.className = `absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#080a0f]`;
+      statusText.textContent = isAdminUser() ? formatPresenceText(targetPresenceUid) : 'Online';
+      statusText.className = `text-[10px] font-medium truncate ${isOnline ? 'text-emerald-400' : 'text-slate-400'}`;
+      document.getElementById('activeThreadBadge').textContent = isAdminUser() ? (activeThread.email || 'Buyer') : 'Private Thread';
+
+      const threadMsgs = messages.filter(m => {
+        const mThread = m.threadId || m.senderId || 'storefront-help';
+        return mThread === selectedThreadId;
+      });
+
       const container = document.getElementById('chatMessages');
-      container.innerHTML = messages.map(m => {
+      if (!threadMsgs.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">No messages in this thread yet. Send a message below.</div>`;
+        return;
+      }
+
+      container.innerHTML = threadMsgs.map(m => {
         const isSeller = m.sender === 'seller';
         if (isSeller) {
           return `
@@ -2193,10 +2535,12 @@
             </div>
           `;
         }
+        const buyerLabel = m.senderName || 'Buyer';
         return `
           <div class="flex flex-col items-start space-y-1">
             <div class="flex items-center gap-1.5 px-1">
-              <span class="text-[10px] font-bold text-slate-300">You (Buyer)</span>
+              ${renderAvatarEl(buyerLabel, m.senderPhoto, 'w-4 h-4', 'text-[9px]')}
+              <span class="text-[10px] font-bold text-slate-300">${escapeHtml(buyerLabel)}</span>
               <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
             </div>
             <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-[#161922] border border-white/10 text-xs text-slate-200 leading-relaxed">
@@ -2208,10 +2552,34 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    async function pushChatMessage(sender, text) {
+    async function pushChatMessage(sender, text, explicitThreadId = null) {
+      if (!currentUser) {
+        showToast('Please sign in with Google before sending messages.');
+        return null;
+      }
+
       const id = 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const msg = { id, sender, text, time: now, createdAt: Date.now() };
+      const targetThread = isAdminUser()
+        ? (explicitThreadId || selectedThreadId || currentUser.uid)
+        : currentUser.uid;
+
+      if (!selectedThreadId) {
+        selectedThreadId = targetThread;
+      }
+
+      const msg = {
+        id,
+        sender,
+        senderId: currentUser.uid,
+        threadId: targetThread,
+        senderName: sender === 'seller' ? 'GameVault_PCc' : getUserLabel(currentUser),
+        senderEmail: currentUser.email || '',
+        senderPhoto: sender === 'seller' ? '' : (currentUser.photoURL || ''),
+        text,
+        time: now,
+        createdAt: Date.now()
+      };
 
       messages.push(msg);
       knownChatIds.add(id);
@@ -2222,6 +2590,7 @@
         try {
           pendingLocalChatIds.add(id);
           await setDoc(doc(db, 'chat_messages', id), msg);
+          await writePresence(true);
         } catch (err) {
           console.warn('Chat write fallback to local:', err);
           pendingLocalChatIds.delete(id);
@@ -2233,27 +2602,41 @@
     }
 
     function sendQuickChatPrompt(text) {
-      chatSenderRole = 'buyer';
-      setChatSenderRole('buyer');
+      if (!currentUser) {
+        toggleChatDrawer(true);
+        showToast('Sign in with Google first to send a message.');
+        return;
+      }
+      if (!isAdminUser()) {
+        chatSenderRole = 'buyer';
+        setChatSenderRole('buyer');
+      }
       document.getElementById('chatInput').value = text;
       handleChatSubmit({ preventDefault: () => {} });
     }
 
     async function handleChatSubmit(e) {
       e.preventDefault();
+      if (!currentUser) {
+        toggleChatDrawer(true);
+        showToast('Please sign in with Google to chat.');
+        return;
+      }
+
       const input = document.getElementById('chatInput');
       const text = (input.value || '').trim();
       if (!text) return;
       input.value = '';
 
-      await pushChatMessage(chatSenderRole, text);
+      const activeTid = isAdminUser() ? selectedThreadId : currentUser.uid;
+      await pushChatMessage(chatSenderRole, text, activeTid);
       playNewMessageSound();
 
       if (chatSenderRole === 'buyer' && text.trim().length > 3) {
         const reply = buildSmartSellerReply(text);
         if (reply) {
           setTimeout(async () => {
-            await pushChatMessage('seller', reply);
+            await pushChatMessage('seller', reply, activeTid);
             playNewMessageSound();
             if (!chatFirestoreActive) {
               addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
@@ -2376,6 +2759,13 @@
       }
     });
 
+    window.addEventListener('pagehide', () => {
+      writePresence(false);
+    });
+    window.addEventListener('beforeunload', () => {
+      writePresence(false);
+    });
+
     Object.assign(window, {
       handleGoogleSignIn,
       handleGoogleSignOut,
@@ -2407,6 +2797,7 @@
       handleNotifClick,
       toggleChatDrawer,
       setChatSenderRole,
+      selectChatThread,
       sendQuickChatPrompt,
       handleChatSubmit,
       openModal,
@@ -2417,7 +2808,7 @@
     renderAZButtons();
     renderCatalog();
     renderNotifications();
-    renderMessages();
+    updateChatAuthGate();
     initFirebaseAndSync();
   </script>
 </body>
