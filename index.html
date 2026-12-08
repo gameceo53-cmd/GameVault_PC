@@ -1745,15 +1745,17 @@
         btnAcc.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap';
         heading.textContent = 'A To Z Games Directory';
         document.getElementById('sortSelect').value = 'az';
-      }
-      renderCatalog();
-      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      function getGameLetter(game) {
+      const title = String(game?.title || '').trim().toUpperCase();
+      if (!title) return '';
+      if (title.includes('ZOMBIE') && title.startsWith('Z')) return 'Z';
+      return title.charAt(0);
     }
 
     function renderAZButtons() {
       const container = document.getElementById('azButtons');
       const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
-      const availableLetters = new Set(games.map(g => g.title.trim().charAt(0).toUpperCase()));
+      const availableLetters = new Set(games.map(g => getGameLetter(g)).filter(Boolean));
 
       container.innerHTML = letters.map(letter => {
         const isActive = activeLetter === letter;
@@ -1766,7 +1768,12 @@
 
         return `<button ${!hasGames ? 'disabled' : ''} onclick="selectAZLetter('${letter}')" class="min-w-[30px] h-7 px-2 rounded-md border text-[11px] font-bold transition ${baseCls} ${hasGames ? 'cursor-pointer' : ''}">${letter}</button>`;
       }).join('');
+    }}
+      renderCatalog();
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+  
 
     function selectAZLetter(letter) {
       activeLetter = letter;
@@ -1789,7 +1796,7 @@
       let list = [...games];
 
       if (activeLetter !== 'ALL') {
-        list = list.filter(g => g.title.trim().toUpperCase().startsWith(activeLetter));
+      list = list.filter(g => getGameLetter(g) === activeLetter);
       }
 
       if (query) {
