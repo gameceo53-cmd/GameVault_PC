@@ -52,6 +52,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
+    /* Game3RB-inspired dark grid texture */
     .bg-grid-pattern {
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
@@ -59,6 +60,7 @@
       background-size: 36px 36px;
     }
 
+    /* Glass-like light sheen sweep on cards & buttons */
     .gv-sheen {
       position: relative;
       overflow: hidden;
@@ -101,6 +103,7 @@
       box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(0, 229, 163, 0.22);
     }
 
+    /* Highlight clip progress pulse */
     @keyframes clipBar {
       0% { transform: scaleX(0); }
       100% { transform: scaleX(1); }
@@ -111,6 +114,7 @@
       animation: clipBar 5s linear infinite;
     }
 
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -126,12 +130,14 @@
       background: #00e5a3;
     }
 
+    /* Eldorado Black Message Panel styling */
     .eldorado-black-panel {
       background: #050608;
       border: 1px solid rgba(255, 255, 255, 0.10);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92);
     }
 
+    /* Fallback animated Ken Burns zoom if no video clip */
     @keyframes fallbackPan {
       0% { transform: scale(1.02) translate3d(0, 0, 0); }
       50% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
@@ -145,12 +151,14 @@
 </head>
 <body class="bg-grid-pattern antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
 
+  <!-- Reusable SVG Steam Icon Symbol (used cleanly on Brand Mark & Seller Message Badge) -->
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="steam-logo" viewBox="0 0 24 24">
       <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .128.003.19.007l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
     </symbol>
   </svg>
 
+  <!-- TOP TRUST & POLICY ANNOUNCEMENT STRIP (Clean, live buyer-facing strip) -->
   <div class="bg-black/90 border-b border-white/10 text-[11px] sm:text-xs py-1.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-slate-300">
       <div class="flex items-center gap-3 flex-wrap">
@@ -169,9 +177,11 @@
     </div>
   </div>
 
+  <!-- STICKY HEADER -->
   <header class="sticky top-0 z-40 bg-[#080a0f]/92 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
 
+      <!-- Brand Identity + Single Clean Steam Logo -->
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#171e2b] to-[#0b0e14] border border-emerald-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(0,229,163,0.2)] group-hover:border-emerald-400 transition">
           <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
@@ -182,6 +192,7 @@
         </div>
       </a>
 
+      <!-- Strict Focused Navigation: ONLY "Game Accounts" and "A To Z Games" -->
       <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 bg-black/60 p-1 rounded-xl border border-white/10">
         <button id="navGameAccounts" onclick="switchCatalogView('accounts')" class="gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer whitespace-nowrap">
           Game Accounts
@@ -191,14 +202,17 @@
         </button>
       </nav>
 
+      <!-- Right Controls: Admin-Only Create Listing, Google Sign-In, Sound, Notification Bell, Black Messages -->
       <div class="flex items-center gap-1.5 sm:gap-2">
 
+        <!-- STRICT ADMIN-ONLY Button (Hidden by default from everyone except gameceo53@gmail.com) -->
         <button id="adminCreateBtn" onclick="openCreatorModal()" class="gv-sheen hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold text-xs shadow-lg shadow-emerald-500/20 hover:brightness-110 transition cursor-pointer shrink-0">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span class="hidden sm:inline">+ Sell / Create Listing</span>
           <span class="sm:hidden">+ Sell</span>
         </button>
 
+        <!-- Firebase Google Sign-In / User Pill -->
         <div id="authControlWrap" class="flex items-center">
           <button id="googleSignInBtn" onclick="handleGoogleSignIn()" class="gv-sheen inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-white text-xs font-semibold transition cursor-pointer shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -211,6 +225,7 @@
             <span class="md:hidden">Sign in</span>
           </button>
 
+          <!-- Signed-in User Badge (Hidden until signed in) -->
           <div id="signedInUserPill" class="hidden items-center gap-1.5 pl-1.5 pr-2 h-9 rounded-lg bg-black/75 border border-white/15 text-xs">
             <img id="userAvatarImg" src="" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20 hidden" />
             <div id="userInitialBadge" class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-[10px] flex items-center justify-center">U</div>
@@ -224,6 +239,7 @@
           </div>
         </div>
 
+        <!-- Sound Mute / Unmute -->
         <button id="soundToggleBtn" onclick="toggleSound()" title="Mute / Unmute Alert Sounds" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-emerald-400/50 flex items-center justify-center text-slate-300 hover:text-emerald-300 transition cursor-pointer shrink-0">
           <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
@@ -233,6 +249,7 @@
           </svg>
         </button>
 
+        <!-- Notification Bell -->
         <div class="relative shrink-0">
           <button id="notifBellBtn" onclick="toggleNotifications()" title="Order & Message Notifications" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-amber-400/50 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -241,6 +258,7 @@
             <span id="notifBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">2</span>
           </button>
 
+          <!-- Notification Dropdown -->
           <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 eldorado-black-panel rounded-xl overflow-hidden z-50">
             <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#090b0f]">
               <div class="flex items-center gap-2">
@@ -260,6 +278,7 @@
           </div>
         </div>
 
+        <!-- Eldorado-Style Black Messages Button -->
         <button onclick="toggleChatDrawer(true)" class="gv-sheen relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-[#050608] border border-white/15 hover:border-emerald-400/60 text-white text-xs font-semibold transition cursor-pointer shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span class="hidden sm:inline">Messages</span>
@@ -271,12 +290,15 @@
 
   <main id="top" class="max-w-7xl mx-auto px-4 pt-6 pb-24 space-y-10">
 
+    <!-- GAME3RB HIGH-IMPACT FEATURED HERO BANNER + ELDORADO TRUST PANEL -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Featured Game Banner (8 cols) -->
       <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-white/10 bg-[#0b0e14] min-h-[340px] sm:min-h-[390px] flex flex-col justify-end group">
         <img id="heroBannerImg" src="https://images.pexels.com/photos/31971487/pexels-photo-31971487.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Featured Game Account" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#07080b] via-[#07080b]/70 to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#07080b]/95 via-[#07080b]/55 to-transparent"></div>
 
+        <!-- Top Featured Badges -->
         <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-md bg-rose-500/90 text-white text-[11px] font-bold uppercase tracking-wider shadow">Featured Drop</span>
@@ -314,6 +336,7 @@
         </div>
       </div>
 
+      <!-- Eldorado-Style Trust, 2-Day Hold & Crypto Panel (4 cols) -->
       <aside class="lg:col-span-4 rounded-2xl bg-[#0b0e14] border border-white/10 p-5 flex flex-col justify-between space-y-4">
         <div class="space-y-3">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -329,6 +352,7 @@
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">ONLINE</span>
           </div>
 
+          <!-- Key Trust Points -->
           <div class="space-y-2.5 text-xs">
             <div class="p-3 rounded-xl bg-black/50 border border-amber-400/25">
               <div class="flex items-center gap-2 text-amber-300 font-bold mb-1">
@@ -372,6 +396,7 @@
       </aside>
     </section>
 
+    <!-- SEARCH + A-Z FILTER BAR -->
     <section id="catalogSection" class="space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0d1017] border border-white/10 rounded-2xl p-4">
         <div class="space-y-1">
@@ -379,13 +404,14 @@
             <h2 id="catalogHeading" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">
               Game Accounts Catalog
             </h2>
-            <span id="catalogCountBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">15 Titles</span>
+            <span id="catalogCountBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">14 Titles</span>
           </div>
           <p class="text-xs text-slate-400">
-            Post unlimited titles under any A–Z letter with zero old posts removed • Flat <strong class="text-emerald-400">$2.99</strong> • <strong class="text-cyan-300">0% Commission</strong>.
+            Hover any card to play a punchy highlight clip • Flat <strong class="text-emerald-400">$2.99</strong> • <strong class="text-cyan-300">0% Commission</strong> • Instant Game Accounts Delivery.
           </p>
         </div>
 
+        <!-- Search & Sort Controls -->
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="relative flex-1 sm:w-64">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
@@ -400,6 +426,7 @@
         </div>
       </div>
 
+      <!-- Interactive A To Z Filter Bar -->
       <div id="azBarContainer" class="bg-[#0a0c12] border border-white/10 rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between text-[11px] px-1">
           <span class="font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
@@ -411,8 +438,10 @@
         <div id="azButtons" class="flex flex-wrap gap-1"></div>
       </div>
 
+      <!-- Game Cards Grid -->
       <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
+      <!-- Empty State -->
       <div id="emptyCatalog" class="hidden text-center py-16 bg-[#0b0e14] border border-white/10 rounded-2xl">
         <p class="text-slate-300 font-semibold text-base">No Game Accounts matched your A–Z or search filter.</p>
         <p class="text-xs text-slate-500 mt-1">Try another letter or reset the filter.</p>
@@ -420,6 +449,7 @@
       </div>
     </section>
 
+    <!-- ELDORADO-STYLE BUYER REVIEWS & VERIFIED FEEDBACK -->
     <section class="space-y-4 pt-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -490,48 +520,11 @@
             <span>✓ Verified GameVault_PCc Order</span>
           </div>
         </article>
-
-        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center">C</div>
-              <div>
-                <div class="text-xs font-bold text-white">Callum_UK</div>
-                <div class="text-[10px] text-slate-500">United Kingdom • $2.99 Buy 1 Get 1</div>
-              </div>
-            </div>
-            <span class="text-amber-400 text-xs">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            "Honestly I thought the reviews might be fake at first and worried it could be a scam, so I tested it myself. Paid $2.99 and actually got 2 games delivered fast — completely legit, anyone can buy here with confidence."
-          </p>
-          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-            <span>✓ Verified UK Buyer • 2 Games Delivered</span>
-          </div>
-        </article>
-
-        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs flex items-center justify-center">L</div>
-              <div>
-                <div class="text-xs font-bold text-white">Liam_LDN</div>
-                <div class="text-[10px] text-slate-500">United Kingdom • 20+ Games Completed</div>
-              </div>
-            </div>
-            <span class="text-amber-400 text-xs">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            "I'm from the UK and sharing my mate's experience too — he kept getting suspended elsewhere and his family wouldn't give extra money for expensive games. Since finding this site we've picked up around 20 games here and haven't gone anywhere else because getting 2 games for $2.99 with great communication is unbeatable."
-          </p>
-          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-            <span>✓ Repeat UK Customer • ~20 Games Purchased</span>
-          </div>
-        </article>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="border-t border-white/10 bg-[#050608] py-8 px-4">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">
@@ -550,6 +543,7 @@
     </div>
   </footer>
 
+  <!-- FLOATING LIVE CHAT WIDGET BUTTON -->
   <button id="floatingChatBtn" onclick="toggleChatDrawer(true)" class="gv-sheen fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#050608] border border-emerald-400/50 text-white shadow-[0_12px_35px_rgba(0,0,0,0.85)] hover:border-emerald-400 transition cursor-pointer">
     <span class="relative flex h-2.5 w-2.5">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -558,8 +552,10 @@
     <span class="text-xs font-bold">Live Chat • GameVault_PCc</span>
   </button>
 
+  <!-- ELDORADO-STYLE BLACK MESSAGES & LIVE CHAT DRAWER -->
   <div id="chatDrawerBackdrop" onclick="toggleChatDrawer(false)" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50"></div>
-  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[680px] eldorado-black-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[430px] eldorado-black-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Chat Top Header -->
     <div class="p-4 border-b border-white/10 bg-[#080a0e] flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-black border border-emerald-400/40 flex items-center justify-center">
@@ -581,61 +577,24 @@
       <button onclick="toggleChatDrawer(false)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
     </div>
 
-    <div class="px-4 py-2 bg-[#0a0d12] border-b border-white/10 text-[11px] flex items-center justify-between gap-2">
+    <!-- Eldorado Black Order Status Banner inside Chat -->
+    <div class="px-4 py-2.5 bg-[#0a0d12] border-b border-white/10 text-[11px] flex items-center justify-between gap-2">
       <span class="text-amber-300 font-medium">2-Day Hold Rule: Need help, swap, or refund? Ask here.</span>
       <button onclick="sendQuickChatPrompt('I want to use my 2-Day Hold window to swap or get help with my game.')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-emerald-300 border border-white/10 shrink-0 cursor-pointer">2-Day Help</button>
     </div>
 
-    <div id="chatSignInGate" class="hidden flex-1 flex-col items-center justify-center p-6 text-center space-y-3 bg-[#050608]">
-      <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-base">
-        GV
-      </div>
-      <div class="space-y-1 max-w-xs">
-        <h3 class="text-sm font-bold text-white">Sign in to start Live Chat</h3>
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          New buyers must sign in with Google first so your separate chat thread, avatar, and online status stay linked to your account.
-        </p>
-      </div>
-      <button type="button" onclick="handleGoogleSignIn()" class="gv-sheen px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
-        Sign in with Google
-      </button>
-    </div>
+    <!-- Chat Message Thread -->
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#050608]"></div>
 
-    <div id="chatTwoPanelBody" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-12 bg-[#050608]">
-      <div id="chatThreadSidebar" class="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-white/10 bg-[#07090d] flex flex-col max-h-48 sm:max-h-none">
-        <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          <span>Chats &amp; Buyers</span>
-          <span id="threadCountLabel" class="text-emerald-400">1</span>
-        </div>
-        <div id="chatThreadList" class="flex-1 overflow-y-auto divide-y divide-white/5"></div>
-      </div>
-
-      <div class="sm:col-span-7 flex flex-col min-h-0 bg-[#050608]">
-        <div id="activeThreadHeader" class="px-3.5 py-2.5 border-b border-white/10 bg-[#080a0f] flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="relative shrink-0">
-              <div id="activeThreadAvatar" class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold text-xs flex items-center justify-center">G</div>
-              <span id="activeThreadStatusDot" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#080a0f]"></span>
-            </div>
-            <div class="min-w-0">
-              <div id="activeThreadTitle" class="text-xs font-bold text-white truncate">GameVault_PCc</div>
-              <div id="activeThreadPresenceText" class="text-[10px] text-emerald-400 font-medium truncate">Online</div>
-            </div>
-          </div>
-          <span id="activeThreadBadge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300 shrink-0">Thread</span>
-        </div>
-
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#050608]"></div>
-      </div>
-    </div>
-
-    <div id="chatQuickPrompts" class="px-4 py-2 bg-[#080a0e] border-t border-white/10 flex gap-1.5 overflow-x-auto">
+    <!-- Quick Replies -->
+    <div class="px-4 py-2 bg-[#080a0e] border-t border-white/10 flex gap-1.5 overflow-x-auto">
       <button onclick="sendQuickChatPrompt('How do I pay $2.99 with Binance or Polygon?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">Payment help?</button>
       <button onclick="sendQuickChatPrompt('Can I test a game for 2 days?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">2-Day Hold?</button>
       <button onclick="sendQuickChatPrompt('Do you charge any 1% buyer commission?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">0% Commission?</button>
     </div>
 
-    <form id="chatComposerForm" onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
+    <!-- Chat Input Bar (Admin can toggle Seller reply mode when verified; customers send as Buyer) -->
+    <form onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
       <div id="chatSenderSwitchRow" class="hidden items-center justify-between text-[11px] text-slate-400 px-1">
         <span>Sending as:</span>
         <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/10">
@@ -653,6 +612,7 @@
     </form>
   </aside>
 
+  <!-- GAME DETAIL MODAL (3 Images Gallery + Clip + Buy) -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-3xl rounded-2xl bg-[#0b0e14] border border-white/15 overflow-hidden shadow-2xl my-auto">
       <div class="p-4 border-b border-white/10 flex items-center justify-between bg-[#080a0f]">
@@ -663,8 +623,11 @@
         <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
       </div>
       <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <!-- Main Media Stage -->
         <div id="detailMediaStage" class="relative aspect-video rounded-xl overflow-hidden bg-black border border-white/10"></div>
+        <!-- 3-Image Thumbnail Strip + Clip Toggle -->
         <div id="detailThumbs" class="grid grid-cols-4 gap-2.5"></div>
+        <!-- Description & Policy -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
           <div class="md:col-span-2 space-y-2">
             <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
@@ -691,6 +654,7 @@
     </div>
   </div>
 
+  <!-- CRYPTO CHECKOUT MODAL (Binance, Trust Wallet, Polygon/EVM + Wallet Copy + QR + 2-Day Hold) -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-emerald-400/30 overflow-hidden shadow-2xl my-auto">
       <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
@@ -702,6 +666,7 @@
       </div>
 
       <div class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+        <!-- Order Summary -->
         <div class="p-3.5 rounded-xl bg-black/60 border border-white/10 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <img id="checkoutThumb" src="" alt="" class="w-16 h-11 rounded-lg object-cover border border-white/10" />
@@ -716,6 +681,7 @@
           </div>
         </div>
 
+        <!-- Payment Rail Selector -->
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-2">1. Select Payment Rail</label>
           <div class="grid grid-cols-3 gap-2">
@@ -734,6 +700,7 @@
           </div>
         </div>
 
+        <!-- Wallet Address + One-Click Copy + Offline QR Code -->
         <div class="p-4 rounded-xl bg-[#050608] border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           <div class="sm:col-span-4 flex flex-col items-center justify-center bg-white p-2.5 rounded-xl">
             <div id="walletQrContainer" class="w-32 h-32"></div>
@@ -758,6 +725,7 @@
           </div>
         </div>
 
+        <!-- 2-Day Hold & Testing Window Rule Box -->
         <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs space-y-1">
           <div class="font-bold text-amber-300 flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -768,6 +736,7 @@
           </p>
         </div>
 
+        <!-- Tx Hash / Buyer Handle & Confirm Order -->
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-300">2. Optional TX Hash or Telegram/Discord Handle (for instant delivery ticket)</label>
           <input id="checkoutTxInput" type="text" placeholder="e.g. 0xabc123... or @YourTag (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
@@ -785,12 +754,13 @@
     </div>
   </div>
 
+  <!-- STRICT ADMIN-ONLY LISTING CREATOR / EDITOR MODAL (Hidden by default from non-admins) -->
   <div id="creatorModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-emerald-400/35 overflow-hidden shadow-2xl my-auto">
       <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
         <div>
           <h3 id="creatorModalTitle" class="text-sm font-bold text-white">GameVault_PCc Admin Listing Creator</h3>
-          <p class="text-[11px] text-emerald-300">Admin Verified • Unlimited A–Z Posts • No Old Posts Removed • Fixed $2.99</p>
+          <p class="text-[11px] text-emerald-300">Admin Verified • 3 Image Slots + Optional Highlight Clip • Fixed $2.99</p>
         </div>
         <button onclick="closeModal('creatorModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
       </div>
@@ -802,7 +772,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2 space-y-1.5">
             <label class="block text-xs font-bold text-slate-300">Game Title *</label>
-            <input id="createTitle" required type="text" placeholder="e.g. Grand Theft Auto V, Mafia II PC, Assassin's Creed Mirage..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+            <input id="createTitle" required type="text" placeholder="e.g. Grand Theft Auto V, Assassin's Creed Mirage, Hades II..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
           </div>
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-300">Fixed Price</label>
@@ -813,22 +783,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-300">Genre / Tag</label>
-            <input id="createTag" type="text" value="ACTION PC" placeholder="e.g. OPEN WORLD, RPG, CO-OP" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
-          </div>
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-300">Highlight Clip (Optional Video URL or File)</label>
-            <div class="flex gap-1.5">
-              <input id="createClipUrl" type="url" placeholder="https://...mp4 (optional)" class="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
-              <label class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-cyan-300 cursor-pointer shrink-0">
-                Upload
-                <input type="file" accept="video/*" class="hidden" onchange="handleMediaUpload(this, 'clip')" />
-              </label>
-            </div>
-            <span id="clipUploadStatus" class="text-[10px] text-slate-500 block">If empty, hover smoothly animates your images.</span>
-          </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-300">Genre / Tag</label>
+          <input id="createTag" type="text" value="ACTION PC" placeholder="e.g. OPEN WORLD, RPG, CO-OP" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
         </div>
 
         <div class="space-y-1.5">
@@ -836,9 +793,11 @@
           <textarea id="createDesc" required rows="2" placeholder="Describe Game Account features, DLC included, offline/online modes, and 2-Day Hold support..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white"></textarea>
         </div>
 
+        <!-- 3 Image Slots: 1 Thumbnail + 2 Screenshots -->
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-300">3 Image Slots (1 Thumbnail + 2 Screenshots via Upload or URL) *</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Slot 1: Thumbnail -->
             <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
               <div class="flex items-center justify-between text-[11px] font-bold text-emerald-300">
                 <span>1. Thumbnail *</span>
@@ -848,6 +807,7 @@
               <img id="previewImg1" src="https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280" class="w-full h-20 object-cover rounded-lg border border-white/10" alt="Thumbnail preview" />
             </div>
 
+            <!-- Slot 2: Screenshot 1 -->
             <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
               <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
                 <span>2. Screenshot 1</span>
@@ -857,6 +817,7 @@
               <img id="previewImg2" src="https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280" class="w-full h-20 object-cover rounded-lg border border-white/10" alt="Screenshot 1 preview" />
             </div>
 
+            <!-- Slot 3: Screenshot 2 -->
             <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
               <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
                 <span>3. Screenshot 2</span>
@@ -878,12 +839,16 @@
     </div>
   </div>
 
+  <!-- TOAST NOTIFICATION -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[#050608] border border-emerald-400/50 text-xs font-bold text-white shadow-2xl flex items-center gap-2 max-w-[92vw]">
     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
     <span id="toastText" class="truncate"></span>
   </div>
 
   <script type="module">
+    // =========================================================================
+    // FIREBASE v10+ MODULAR CDN CONFIG & STRICT ADMIN-ONLY POSTING
+    // =========================================================================
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import {
       getAuth,
@@ -903,19 +868,22 @@
       getDocs,
       onSnapshot,
       query,
+      orderBy,
       limit
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
+    // =========================================================================
+    // PASTE YOUR FIREBASE PROJECT CONFIG BELOW TO ENABLE LIVE GOOGLE SIGN-IN
+    // =========================================================================
     const ADMIN_EMAIL = "gameceo53@gmail.com";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAddvsWehBhMqyu0vKm_X6F8u39YzmG-Iw",
-      authDomain: "gamevault-pcc.firebaseapp.com",
-      projectId: "gamevault-pcc",
-      storageBucket: "gamevault-pcc.firebasestorage.app",
-      messagingSenderId: "1057199099327",
-      appId: "1:1057199099327:web:6c24db233c8a64471e650a",
-      measurementId: "G-2E5JKD9K8C"
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     function hasValidFirebaseConfig(cfg) {
@@ -936,15 +904,18 @@
     let firebaseInitFailed = false;
     let currentUser = null;
 
+    // =========================================================================
+    // STOREFRONT CONSTANTS & LOCAL STATE
+    // =========================================================================
     const WALLET_ADDRESS = '0x594e3327717efECB8A96E747fC714bCAE4D71Dc5';
     const STORAGE_KEYS = {
-      listings: 'gv_pcc_listings_v3',
-      deletedIds: 'gv_pcc_deleted_ids_v3',
+      listings: 'gv_pcc_listings_v2',
       messages: 'gv_pcc_messages_v2',
       notifications: 'gv_pcc_notifs_v2',
       muted: 'gv_pcc_muted_v2'
     };
 
+    // Curated PC Game Accounts catalog (supports all publishers including Rockstar Games & Ubisoft)
     const DEFAULT_GAMES = [
       {
         id: 'armored-core-6',
@@ -1177,8 +1148,6 @@
       {
         id: 'welcome-1',
         sender: 'seller',
-        threadId: 'storefront-help',
-        senderName: 'GameVault_PCc',
         text: 'Welcome to GameVault_PCc Live Chat! Ask us about price, payment, 0% commission, or the 2-Day Hold.',
         time: 'Just now',
         createdAt: 0
@@ -1204,12 +1173,7 @@
       }
     ];
 
-    let deletedListingIds = new Set(loadFromStorage(STORAGE_KEYS.deletedIds, []));
-    let games = mergeGamesLists(
-      loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES),
-      loadFromStorage('gv_pcc_listings_v2', []),
-      DEFAULT_GAMES
-    );
+    let games = (loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES) || []).map(normalizeGameRecord);
     let messages = loadFromStorage(STORAGE_KEYS.messages, DEFAULT_MESSAGES);
     let notifications = loadFromStorage(STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS);
     let isMuted = loadFromStorage(STORAGE_KEYS.muted, false);
@@ -1218,18 +1182,18 @@
     let currentCheckoutGame = null;
     let selectedRail = 'binance';
     let chatSenderRole = 'buyer';
-    let uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+    let uploadedMediaDraft = { img1: '', img2: '', img3: '' };
 
+    // Live Chat real-time sync state
     let chatFirestoreActive = false;
     let chatUnsubscribe = null;
-    let presenceUnsubscribe = null;
-    let presenceHeartbeatTimer = null;
     let chatReady = false;
     let knownChatIds = new Set((messages || []).map(m => m.id));
     let pendingLocalChatIds = new Set();
-    let presenceMap = {};
-    let selectedThreadId = null;
-    let threadUnreadCounts = {};
+
+    // Games Firestore sync state
+    let gamesUnsubscribe = null;
+    let gamesFirestoreReady = false;
 
     function loadFromStorage(key, fallback) {
       try {
@@ -1245,100 +1209,124 @@
         localStorage.setItem(key, JSON.stringify(val));
       } catch (e) {
         console.warn('Storage quota note:', e);
+        // If quota is exceeded (e.g. base64 images), keep app functional without breaking UI
+        if (key === STORAGE_KEYS.listings) {
+          try {
+            const slim = (Array.isArray(val) ? val : []).map(g => {
+              const copy = { ...g, images: Array.isArray(g.images) ? [...g.images] : [] };
+              copy.images = copy.images.map(img => (typeof img === 'string' && img.startsWith('data:') ? '' : img));
+              return copy;
+            });
+            localStorage.setItem(key, JSON.stringify(slim));
+          } catch {}
+        }
       }
     }
 
-    function mergeGamesLists(...lists) {
-      const byId = new Map();
-      lists.forEach((arr) => {
-        if (!Array.isArray(arr)) return;
-        arr.forEach((item) => {
-          if (!item || !item.id || !item.title) return;
-          if (deletedListingIds.has(item.id)) return;
-          const prev = byId.get(item.id);
-          if (!prev || normalizeCreatedAt(item.createdAt) >= normalizeCreatedAt(prev.createdAt)) {
-            byId.set(item.id, { ...prev, ...item });
-          }
-        });
+    function deriveCatalogLetter(title) {
+      const match = String(title || '').toUpperCase().match(/[A-Z]/);
+      return match ? match[0] : '#';
+    }
+
+    function getGameLetter(game) {
+      if (game && typeof game.letter === 'string' && game.letter.trim()) {
+        const l = game.letter.trim().toUpperCase();
+        if (/^[A-Z]$/.test(l)) return l;
+        if (l === '#') return '#';
+      }
+      return deriveCatalogLetter(game?.title || '');
+    }
+
+    function normalizeGameRecord(game) {
+      const g = { ...(game || {}) };
+      g.title = String(g.title || '').trim();
+      g.tag = String(g.tag || 'GAME ACCOUNT').trim().toUpperCase() || 'GAME ACCOUNT';
+      g.description = String(g.description || '').trim();
+      g.price = 2.99;
+      g.images = Array.isArray(g.images) ? g.images.slice(0, 3).map(img => String(img || '')) : [];
+      while (g.images.length < 3) g.images.push('');
+      g.clipUrl = typeof g.clipUrl === 'string' ? g.clipUrl : '';
+      g.clipStart = Number.isFinite(Number(g.clipStart)) ? Number(g.clipStart) : 1.5;
+      g.letter = deriveCatalogLetter(g.title);
+      g.createdAt = Number.isFinite(Number(g.createdAt)) ? Number(g.createdAt) : Date.now();
+      if (!g.id) g.id = 'gv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      return g;
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        try {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Failed to read file'));
+          reader.readAsDataURL(file);
+        } catch (err) {
+          reject(err);
+        }
       });
-      return Array.from(byId.values()).sort(
-        (a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt)
-      );
     }
 
-    function getTitleBucketLetter(title) {
-      const ch = String(title || '').trim().charAt(0).toUpperCase();
-      return /^[A-Z]$/.test(ch) ? ch : '#';
+    async function compressImageFile(file, maxWidth = 1280, maxHeight = 720, quality = 0.78) {
+      try {
+        const dataUrl = await readFileAsDataURL(file);
+        return await compressImageFileFromDataUrl(dataUrl, maxWidth, maxHeight, quality);
+      } catch (err) {
+        console.warn('Image compression fallback:', err);
+        try {
+          return await readFileAsDataURL(file);
+        } catch {
+          return '';
+        }
+      }
     }
 
+    async function compressImageFileFromDataUrl(dataUrl, maxWidth = 1280, maxHeight = 720, quality = 0.78) {
+      try {
+        if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image')) return dataUrl || '';
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Failed to load image'));
+          image.src = dataUrl;
+        });
+
+        let { width, height } = img;
+        if (!width || !height) return dataUrl;
+
+        const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+        const targetW = Math.max(1, Math.round(width * ratio));
+        const targetH = Math.max(1, Math.round(height * ratio));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return dataUrl;
+
+        ctx.fillStyle = '#0b0e14';
+        ctx.fillRect(0, 0, targetW, targetH);
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+        let out = canvas.toDataURL('image/jpeg', quality);
+        if (out.length > 900000) {
+          out = canvas.toDataURL('image/jpeg', 0.62);
+        }
+        if (out.length > 900000) {
+          out = canvas.toDataURL('image/jpeg', 0.5);
+        }
+        return out;
+      } catch (err) {
+        console.warn('Image data compression fallback:', err);
+        return typeof dataUrl === 'string' ? dataUrl : '';
+      }
+    }
+
+    // =========================================================================
+    // ADMIN AUTH CHECK & FIREBASE INITIALIZATION + FIRESTORE SYNC FALLBACK
+    // =========================================================================
     function isAdminUser() {
       if (!currentUser || !currentUser.email) return false;
       return currentUser.email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
-    }
-
-    function getUserLabel(user) {
-      if (!user) return 'Buyer';
-      return user.displayName || (user.email ? user.email.split('@')[0] : 'Buyer');
-    }
-
-    function getInitialLetter(label) {
-      const ch = String(label || 'B').trim().charAt(0).toUpperCase();
-      return ch || 'B';
-    }
-
-    function isPresenceOnline(uid) {
-      if (!uid) return false;
-      const p = presenceMap[uid];
-      if (!p || p.online === false) return false;
-      const seenMs = normalizeCreatedAt(p.lastSeen);
-      if (!seenMs) return Boolean(p.online);
-      return (Date.now() - seenMs) <= 45000;
-    }
-
-    function formatPresenceText(uid) {
-      if (isPresenceOnline(uid)) return 'Online';
-      const p = presenceMap[uid];
-      const seenMs = normalizeCreatedAt(p?.lastSeen);
-      if (!seenMs) return 'Offline';
-      const mins = Math.max(1, Math.floor((Date.now() - seenMs) / 60000));
-      if (mins < 60) return `Offline • ${mins}m ago`;
-      const hrs = Math.floor(mins / 60);
-      return `Offline • ${hrs}h ago`;
-    }
-
-    async function writePresence(online) {
-      if (!db || !currentUser || !currentUser.uid) return;
-      try {
-        await setDoc(doc(db, 'chat_presence', currentUser.uid), {
-          uid: currentUser.uid,
-          name: getUserLabel(currentUser),
-          email: currentUser.email || '',
-          photoURL: currentUser.photoURL || '',
-          role: isAdminUser() ? 'admin' : 'buyer',
-          online: Boolean(online),
-          lastSeen: Date.now()
-        }, { merge: true });
-      } catch (err) {
-        console.warn('Presence update note:', err);
-      }
-    }
-
-    function startPresenceHeartbeat() {
-      stopPresenceHeartbeat();
-      if (!currentUser || !currentUser.uid || !db) return;
-      writePresence(true);
-      presenceHeartbeatTimer = setInterval(() => {
-        if (!document.hidden && currentUser) {
-          writePresence(true);
-        }
-      }, 15000);
-    }
-
-    function stopPresenceHeartbeat() {
-      if (presenceHeartbeatTimer) {
-        clearInterval(presenceHeartbeatTimer);
-        presenceHeartbeatTimer = null;
-      }
     }
 
     function updateAuthUI() {
@@ -1376,7 +1364,6 @@
           adminCreateBtn.classList.add('inline-flex');
           chatSenderSwitchRow.classList.remove('hidden');
           chatSenderSwitchRow.classList.add('flex');
-          setChatSenderRole('seller');
         } else {
           roleTag.textContent = 'CUSTOMER';
           roleTag.className = 'text-[9px] font-bold text-slate-400';
@@ -1385,7 +1372,6 @@
           chatSenderSwitchRow.classList.add('hidden');
           chatSenderSwitchRow.classList.remove('flex');
           setChatSenderRole('buyer');
-          selectedThreadId = currentUser.uid;
           closeModal('creatorModal');
         }
       } else {
@@ -1397,48 +1383,11 @@
         chatSenderSwitchRow.classList.add('hidden');
         chatSenderSwitchRow.classList.remove('flex');
         setChatSenderRole('buyer');
-        selectedThreadId = null;
         closeModal('creatorModal');
       }
 
-      updateChatAuthGate();
-      renderMessages();
+      // Re-render catalog so admin edit/delete buttons ONLY appear for gameceo53@gmail.com
       renderCatalog();
-    }
-
-    function updateChatAuthGate() {
-      const gate = document.getElementById('chatSignInGate');
-      const body = document.getElementById('chatTwoPanelBody');
-      const prompts = document.getElementById('chatQuickPrompts');
-      const form = document.getElementById('chatComposerForm');
-
-      if (!currentUser) {
-        gate.classList.remove('hidden');
-        gate.classList.add('flex');
-        body.classList.add('hidden');
-        prompts.classList.add('hidden');
-        form.classList.add('hidden');
-      } else {
-        gate.classList.add('hidden');
-        gate.classList.remove('flex');
-        body.classList.remove('hidden');
-        prompts.classList.remove('hidden');
-        form.classList.remove('hidden');
-      }
-    }
-
-    function normalizeCreatedAt(val) {
-      if (typeof val === 'number') return val;
-      if (val && typeof val.toMillis === 'function') return val.toMillis();
-      if (val && typeof val.seconds === 'number') return val.seconds * 1000;
-      const parsed = Date.parse(String(val || ''));
-      return Number.isNaN(parsed) ? 0 : parsed;
-    }
-
-    function normalizeSenderRole(d) {
-      const raw = String(d.sender || d.senderRole || '').toLowerCase();
-      if (raw === 'seller' || raw === 'admin') return 'seller';
-      return 'buyer';
     }
 
     async function initFirebaseAndSync() {
@@ -1454,6 +1403,7 @@
         auth = getAuth(firebaseApp);
         firebaseInitFailed = false;
 
+        // Handle redirect sign-in result if popup fallback was used
         getRedirectResult(auth).catch((err) => {
           console.warn('Redirect sign-in note:', err);
         });
@@ -1464,22 +1414,6 @@
           currentUser = user || null;
           updateAuthUI();
 
-          if (currentUser) {
-            startPresenceHeartbeat();
-            setupChatSync();
-            setupPresenceSync();
-          } else {
-            stopPresenceHeartbeat();
-            if (typeof chatUnsubscribe === 'function') {
-              chatUnsubscribe();
-              chatUnsubscribe = null;
-            }
-            if (typeof presenceUnsubscribe === 'function') {
-              presenceUnsubscribe();
-              presenceUnsubscribe = null;
-            }
-          }
-
           if (user && (!initialAuthCheck || user.email !== prevEmail)) {
             showToast(isAdminUser()
               ? `Admin signed in: ${user.email}`
@@ -1488,52 +1422,69 @@
           initialAuthCheck = false;
         });
 
+        // Optional Firestore sync (Games + Live Chat) with silent fallback to localStorage
         try {
           db = getFirestore(firebaseApp);
 
+          // Games sync (reliable persistence from "games" collection)
           try {
-            const listingsCol = collection(db, 'listings');
-            const snap = await getDocs(listingsCol);
+            const gamesCol = collection(db, 'games');
+            const snap = await getDocs(gamesCol);
 
             if (!snap.empty) {
               const remoteGames = [];
               snap.forEach((docSnap) => {
                 const data = docSnap.data();
                 if (data && data.title) {
-                  remoteGames.push({ id: docSnap.id, ...data });
+                  remoteGames.push(normalizeGameRecord({ id: docSnap.id, ...data }));
                 }
               });
               if (remoteGames.length > 0) {
-                games = mergeGamesLists(remoteGames, games, DEFAULT_GAMES);
+                games = remoteGames.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 saveToStorage(STORAGE_KEYS.listings, games);
-                renderAZButtons();
-                renderCatalog();
+                gamesFirestoreReady = true;
               }
+            } else {
+              gamesFirestoreReady = true; // Firestore reachable; keep current/default catalog if no remote docs yet
             }
 
-            onSnapshot(listingsCol, (snapshot) => {
-              if (!snapshot.empty) {
-                const live = [];
-                snapshot.forEach((docSnap) => {
-                  const d = docSnap.data();
-                  if (d && d.title) {
-                    live.push({ id: docSnap.id, ...d });
-                  }
-                });
-                if (live.length > 0) {
-                  games = mergeGamesLists(live, games, DEFAULT_GAMES);
-                  saveToStorage(STORAGE_KEYS.listings, games);
-                  renderAZButtons();
-                  renderCatalog();
+            gamesUnsubscribe = onSnapshot(gamesCol, (snapshot) => {
+              const live = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data();
+                if (d && d.title) {
+                  live.push(normalizeGameRecord({ id: docSnap.id, ...d }));
                 }
+              });
+
+              if (live.length > 0) {
+                games = live.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                saveToStorage(STORAGE_KEYS.listings, games);
               }
+              // If Firestore has no docs yet, keep the current/default catalog visible
+              // so the storefront remains populated until games are published.
+
+              gamesFirestoreReady = true;
+              firestoreActive = true;
+              renderAZButtons();
+              renderCatalog();
             }, () => {
               firestoreActive = false;
             });
 
             firestoreActive = true;
+            renderAZButtons();
+            renderCatalog();
           } catch {
             firestoreActive = false;
+          }
+
+          // Live Chat real-time sync
+          try {
+            setupChatSync();
+          } catch (err) {
+            console.warn('Chat sync fallback:', err);
+            chatFirestoreActive = false;
           }
         } catch {
           db = null;
@@ -1551,60 +1502,29 @@
       updateAuthUI();
     }
 
-    function setupPresenceSync() {
-      if (!db || !currentUser) return;
-      if (typeof presenceUnsubscribe === 'function') {
-        presenceUnsubscribe();
-      }
-      const presCol = collection(db, 'chat_presence');
-      presenceUnsubscribe = onSnapshot(presCol, (snapshot) => {
-        const nextMap = {};
-        snapshot.forEach((docSnap) => {
-          nextMap[docSnap.id] = docSnap.data() || {};
-        });
-        presenceMap = nextMap;
-        renderMessages();
-      }, (err) => {
-        console.warn('Presence snapshot note:', err);
-      });
-    }
-
     function setupChatSync() {
-      if (!db || !currentUser) {
+      if (!db) {
         chatFirestoreActive = false;
         return;
       }
 
-      if (typeof chatUnsubscribe === 'function') {
-        chatUnsubscribe();
-      }
-
-      const chatCol = collection(db, 'chat_messages');
-      const chatQuery = query(chatCol, limit(400));
+      const chatCol = collection(db, 'chatMessages');
+      const chatQuery = query(chatCol, orderBy('createdAt', 'asc'), limit(300));
 
       chatUnsubscribe = onSnapshot(chatQuery, (snapshot) => {
         const remoteMsgs = [];
         snapshot.forEach((docSnap) => {
           const d = docSnap.data() || {};
-          const msgText = typeof d.text === 'string' ? d.text.trim() : '';
-          if (msgText) {
-            const ts = normalizeCreatedAt(d.createdAt);
+          if (d.text && d.sender) {
             remoteMsgs.push({
               id: docSnap.id,
-              sender: normalizeSenderRole(d),
-              senderId: d.senderId || '',
-              threadId: d.threadId || d.senderId || 'storefront-help',
-              senderName: d.senderName || '',
-              senderEmail: d.senderEmail || '',
-              senderPhoto: d.senderPhoto || '',
-              text: msgText,
-              time: d.time || (ts ? new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now'),
-              createdAt: ts
+              sender: d.sender,
+              text: d.text,
+              time: d.time || 'Just now',
+              createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0
             });
           }
         });
-
-        remoteMsgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
         const effectiveBase = remoteMsgs.length
           ? remoteMsgs
@@ -1629,27 +1549,19 @@
             if (pendingLocalChatIds.has(m.id)) {
               pendingLocalChatIds.delete(m.id);
             } else {
-              const tId = m.threadId || m.senderId || 'storefront-help';
-              const isRelevantToUser = isAdminUser() || tId === currentUser.uid;
-              if (isRelevantToUser) {
-                playNewMessageSound();
-                newIncomingCount += 1;
+              playNewMessageSound();
+              newIncomingCount += 1;
 
-                if (isDrawerClosed || selectedThreadId !== tId) {
-                  threadUnreadCounts[tId] = (threadUnreadCounts[tId] || 0) + 1;
-                }
-
-                if (m.sender === 'seller' && !isAdminUser()) {
-                  addNotification('message', 'New Message from GameVault_PCc', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
-                } else if (isAdminUser() && m.sender === 'buyer') {
-                  const who = m.senderName || m.senderEmail || 'Buyer';
-                  addNotification('message', `New Message from ${who}`, m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
-                }
+              if (m.sender === 'seller') {
+                addNotification('message', 'New Message from GameVault_PCc', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+              } else if (isAdminUser() && m.sender === 'buyer') {
+                addNotification('message', 'New Buyer Message', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
               }
             }
           }
         });
 
+        // Preserve any optimistic local messages still pending server echo
         const pendingOptimistic = messages.filter(m => pendingLocalChatIds.has(m.id) && !remoteIdSet.has(m.id));
         const merged = [...effectiveBase, ...pendingOptimistic].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
@@ -1707,8 +1619,6 @@
     async function handleGoogleSignOut() {
       if (!auth) return;
       try {
-        await writePresence(false);
-        stopPresenceHeartbeat();
         await signOut(auth);
         currentUser = null;
         updateAuthUI();
@@ -1718,6 +1628,9 @@
       }
     }
 
+    // =========================================================================
+    // WEB AUDIO API DISTINCT SOUND SYNTHESIZER (Zero external audio files)
+    // =========================================================================
     let audioCtx = null;
 
     function getAudioContext() {
@@ -1731,6 +1644,7 @@
       return audioCtx;
     }
 
+    // Distinct Sound #1: NEW MESSAGE (Sleek digital double-chime ping E5 -> A5)
     function playNewMessageSound() {
       if (isMuted) return;
       const ctx = getAudioContext();
@@ -1755,6 +1669,7 @@
       });
     }
 
+    // Distinct Sound #2: NEW ORDER (Triumphant 4-note vault fanfare C5 -> E5 -> G5 -> C6)
     function playNewOrderSound() {
       if (isMuted) return;
       const ctx = getAudioContext();
@@ -1796,6 +1711,9 @@
       document.getElementById('soundOffIcon').classList.toggle('hidden', !isMuted);
     }
 
+    // =========================================================================
+    // NAVIGATION & A-Z FILTERING
+    // =========================================================================
     function switchCatalogView(view) {
       currentCatalogView = view;
       const btnAcc = document.getElementById('navGameAccounts');
@@ -1820,7 +1738,7 @@
     function renderAZButtons() {
       const container = document.getElementById('azButtons');
       const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
-      const availableLetters = new Set(games.map(g => getTitleBucketLetter(g.title)));
+      const availableLetters = new Set(games.map(g => getGameLetter(g)));
 
       container.innerHTML = letters.map(letter => {
         const isActive = activeLetter === letter;
@@ -1848,6 +1766,9 @@
       renderCatalog();
     }
 
+    // =========================================================================
+    // CATALOG RENDERING & HOVER-TO-PLAY HIGHLIGHT CLIP ENGINE
+    // =========================================================================
     function renderCatalog() {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const sortMode = document.getElementById('sortSelect').value;
@@ -1856,7 +1777,7 @@
       let list = [...games];
 
       if (activeLetter !== 'ALL') {
-        list = list.filter(g => getTitleBucketLetter(g.title) === activeLetter);
+        list = list.filter(g => getGameLetter(g) === activeLetter);
       }
 
       if (query) {
@@ -1872,7 +1793,7 @@
       } else if (sortMode === 'za') {
         list.sort((a, b) => b.title.localeCompare(a.title));
       } else if (sortMode === 'newest') {
-        list.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       }
 
       document.getElementById('catalogCountBadge').textContent = `${list.length} ${list.length === 1 ? 'Title' : 'Titles'}`;
@@ -1889,13 +1810,13 @@
       grid.innerHTML = list.map(game => {
         const thumb = (game.images && game.images[0]) || '';
         const hasClip = Boolean(game.clipUrl);
-        const bucket = getTitleBucketLetter(game.title);
         return `
           <article
             class="gv-card gv-sheen rounded-2xl overflow-hidden flex flex-col justify-between group"
             onmouseenter="handleCardHoverEnter(this, '${escapeAttr(game.id)}')"
             onmouseleave="handleCardHoverLeave(this)"
           >
+            <!-- 16:9 Media Container with Hover Highlight Clip + Fallback Image Zoom -->
             <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openDetailById('${escapeAttr(game.id)}')">
               <img
                 src="${escapeHtml(thumb)}"
@@ -1914,15 +1835,17 @@
                 ></video>
               ` : ''}
 
+              <!-- Top Badges -->
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
                 <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-white/15 text-[10px] font-bold text-cyan-300 uppercase">
-                  [${escapeHtml(bucket)}] ${escapeHtml(game.tag || 'GAME ACCOUNT')}
+                  ${escapeHtml(game.tag || 'GAME ACCOUNT')}
                 </span>
                 <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-emerald-400/40 text-[10px] font-bold text-emerald-300">
                   $2.99
                 </span>
               </div>
 
+              <!-- Highlight Clip Status Pill + Animated Progress Strip -->
               <div class="clip-indicator hidden absolute bottom-2 left-2.5 z-10 px-2 py-0.5 rounded bg-rose-500/90 text-white text-[10px] font-bold uppercase tracking-wider items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                 <span>${hasClip ? 'Highlight Clip' : 'Gallery Preview'}</span>
@@ -1930,6 +1853,7 @@
               <div class="clip-bar hidden absolute bottom-0 left-0 right-0 h-1 bg-emerald-400 z-10 clip-progress-active"></div>
             </div>
 
+            <!-- Card Body -->
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div class="space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
@@ -2056,6 +1980,9 @@
       }
     }
 
+    // =========================================================================
+    // DETAIL MODAL (3 Images Gallery + Clip)
+    // =========================================================================
     function openDetailById(id) {
       const game = games.find(g => g.id === id);
       if (!game) return;
@@ -2108,6 +2035,9 @@
       document.getElementById('detailMediaStage').innerHTML = `<video src="${escapeHtml(src)}" controls autoplay muted playsinline loop class="w-full h-full object-cover"></video>`;
     }
 
+    // =========================================================================
+    // CHECKOUT, CRYPTO RAILS, OFFLINE QR CODE & 2-DAY HOLD
+    // =========================================================================
     function openCheckoutById(id) {
       const game = games.find(g => g.id === id) || games[0];
       currentCheckoutGame = game;
@@ -2195,11 +2125,6 @@
 
     async function confirmOrder() {
       if (!currentCheckoutGame) return;
-      if (!currentUser) {
-        showToast('Please sign in with Google to open your Live Chat order ticket.');
-        toggleChatDrawer(true);
-        return;
-      }
       const tx = document.getElementById('checkoutTxInput').value.trim() || 'Pending TX Verification';
 
       playNewOrderSound();
@@ -2212,8 +2137,7 @@
 
       await pushChatMessage(
         'seller',
-        `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`,
-        currentUser.uid
+        `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`
       );
 
       closeModal('checkoutModal');
@@ -2221,19 +2145,21 @@
       toggleChatDrawer(true);
     }
 
+    // =========================================================================
+    // STRICT ADMIN-ONLY LISTING CREATOR / EDITOR & DELETION
+    // =========================================================================
     function openCreatorModal() {
       if (!isAdminUser()) {
         showToast('Admin sign-in required.');
         return;
       }
-      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      uploadedMediaDraft = { img1: '', img2: '', img3: '' };
       document.getElementById('editingGameId').value = '';
       document.getElementById('creatorModalTitle').textContent = 'GameVault_PCc Admin Listing Creator';
       document.getElementById('creatorSubmitBtn').textContent = 'Publish Listing ($2.99 Flat)';
       document.getElementById('createTitle').value = '';
       document.getElementById('createTag').value = 'ACTION PC';
       document.getElementById('createDesc').value = '';
-      document.getElementById('createClipUrl').value = '';
       document.getElementById('createImg1').value = '';
       document.getElementById('createImg2').value = '';
       document.getElementById('createImg3').value = '';
@@ -2241,7 +2167,6 @@
       document.getElementById('previewImg2').src = 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
       document.getElementById('previewImg3').src = 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
       document.getElementById('creatorErrorBox').classList.add('hidden');
-      document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
       openModal('creatorModal');
     }
 
@@ -2253,22 +2178,15 @@
       const game = games.find(g => g.id === id);
       if (!game) return;
 
-      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      uploadedMediaDraft = { img1: '', img2: '', img3: '' };
       document.getElementById('editingGameId').value = game.id;
       document.getElementById('creatorModalTitle').textContent = 'Admin Edit Listing';
       document.getElementById('creatorSubmitBtn').textContent = 'Save Changes ($2.99 Flat)';
       document.getElementById('createTitle').value = game.title || '';
       document.getElementById('createTag').value = game.tag || 'GAME ACCOUNT';
       document.getElementById('createDesc').value = game.description || '';
-      document.getElementById('createClipUrl').value = (game.clipUrl && !game.clipUrl.startsWith('data:')) ? game.clipUrl : '';
-      if (game.clipUrl && game.clipUrl.startsWith('data:')) {
-        uploadedMediaDraft.clip = game.clipUrl;
-        document.getElementById('clipUploadStatus').textContent = 'Uploaded clip attached.';
-      } else {
-        document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
-      }
 
-      const imgs = game.images || [];
+      const imgs = (game.images || []).map(img => String(img || ''));
       [0, 1, 2].forEach(idx => {
         const val = imgs[idx] || '';
         const slot = idx + 1;
@@ -2278,7 +2196,10 @@
         } else {
           document.getElementById(`createImg${slot}`).value = val;
         }
-        if (val) document.getElementById(`previewImg${slot}`).src = val;
+        if (val) {
+          const preview = document.getElementById(`previewImg${slot}`);
+          if (preview) preview.src = val;
+        }
       });
 
       document.getElementById('creatorErrorBox').classList.add('hidden');
@@ -2287,28 +2208,35 @@
 
     function updateCreatorPreview(slot, url) {
       if (url && url.trim()) {
-        document.getElementById(`previewImg${slot}`).src = url.trim();
+        const preview = document.getElementById(`previewImg${slot}`);
+        if (preview) preview.src = url.trim();
       }
     }
 
-    function handleMediaUpload(input, target) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = reader.result;
-        if (target === 'clip') {
-          uploadedMediaDraft.clip = result;
-          document.getElementById('createClipUrl').value = '';
-          document.getElementById('clipUploadStatus').textContent = `Clip attached: ${file.name}`;
-        } else {
+    async function handleMediaUpload(input, target) {
+      try {
+        const file = input?.files && input.files[0];
+        if (!file) return;
+
+        if (target === 'img1' || target === 'img2' || target === 'img3') {
           const slot = target.replace('img', '');
-          uploadedMediaDraft[target] = result;
-          document.getElementById(`createImg${slot}`).value = '';
-          document.getElementById(`previewImg${slot}`).src = result;
+          const compressed = await compressImageFile(file, 1280, 720, 0.78);
+          if (!compressed) {
+            showToast('Could not process image. Please try another file or image URL.');
+            return;
+          }
+          uploadedMediaDraft[target] = compressed;
+          const urlInput = document.getElementById(`createImg${slot}`);
+          const preview = document.getElementById(`previewImg${slot}`);
+          if (urlInput) urlInput.value = '';
+          if (preview) preview.src = compressed;
         }
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        console.warn('Media upload error:', err);
+        showToast('Image upload failed. Please try a smaller image or use an image URL.');
+      } finally {
+        try { if (input) input.value = ''; } catch {}
+      }
     }
 
     async function submitListingForm(e) {
@@ -2322,61 +2250,89 @@
       const editingId = document.getElementById('editingGameId').value.trim();
       const title = document.getElementById('createTitle').value.trim();
       const desc = document.getElementById('createDesc').value.trim();
-      const tag = document.getElementById('createTag').value.trim() || 'GAME ACCOUNT';
+      const tag = (document.getElementById('createTag').value || '').trim() || 'GAME ACCOUNT';
 
-      const img1 = uploadedMediaDraft.img1 || document.getElementById('createImg1').value.trim() || 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
-      const img2 = uploadedMediaDraft.img2 || document.getElementById('createImg2').value.trim() || 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
-      const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
-      const clipUrl = uploadedMediaDraft.clip || document.getElementById('createClipUrl').value.trim();
-
-      const uniqueSuffix = Math.random().toString(36).slice(2, 7);
-      const targetId = editingId || ('gv-' + Date.now() + '-' + uniqueSuffix);
-      const existing = editingId ? games.find(g => g.id === editingId) : null;
-
-      if (!editingId) {
-        deletedListingIds.delete(targetId);
-        saveToStorage(STORAGE_KEYS.deletedIds, Array.from(deletedListingIds));
+      if (!title) {
+        showToast('Please enter a game title.');
+        return;
       }
 
-      const gameData = {
+      const existing = editingId ? games.find(g => g.id === editingId) : null;
+      const fallbackImages = [
+        'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+      ];
+
+      const img1 = uploadedMediaDraft.img1 || document.getElementById('createImg1').value.trim() || existing?.images?.[0] || fallbackImages[0];
+      const img2 = uploadedMediaDraft.img2 || document.getElementById('createImg2').value.trim() || existing?.images?.[1] || fallbackImages[1];
+      const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || existing?.images?.[2] || fallbackImages[2];
+
+      const targetId = editingId || ('gv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
+      const gameData = normalizeGameRecord({
         id: targetId,
         title,
         tag: tag.toUpperCase(),
         description: desc,
         price: 2.99,
-        clipStart: existing?.clipStart || 0.5,
-        clipUrl,
+        // Preserve any existing highlight clip on edits (admin clip upload option removed from UI)
+        clipStart: existing?.clipStart ?? 1.5,
+        clipUrl: existing?.clipUrl || '',
         images: [img1, img2, img3],
         createdAt: existing?.createdAt || Date.now()
-      };
+      });
+
+      // Guard against oversized Firestore documents (1 MiB limit) by trimming image payloads if needed
+      try {
+        let payloadSize = JSON.stringify(gameData).length;
+        if (payloadSize > 950000) {
+          for (let i = 0; i < gameData.images.length && payloadSize > 950000; i++) {
+            if (typeof gameData.images[i] === 'string' && gameData.images[i].startsWith('data:image')) {
+              try {
+                const smaller = await compressImageFileFromDataUrl(gameData.images[i], 960, 540, 0.58);
+                if (smaller) gameData.images[i] = smaller;
+                payloadSize = JSON.stringify(gameData).length;
+              } catch {}
+            }
+          }
+        }
+        if (JSON.stringify(gameData).length > 980000) {
+          showToast('Images are too large to save. Please use smaller uploads or image URLs.');
+          return;
+        }
+      } catch (sizeErr) {
+        console.warn('Payload size check warning:', sizeErr);
+      }
 
       if (editingId) {
-        games = mergeGamesLists(games.map(g => g.id === editingId ? gameData : g), DEFAULT_GAMES);
+        games = games.map(g => g.id === editingId ? gameData : g);
       } else {
-        games = mergeGamesLists([gameData], games, DEFAULT_GAMES);
+        games.unshift(gameData);
       }
       saveToStorage(STORAGE_KEYS.listings, games);
+      renderAZButtons();
+      renderCatalog();
 
       if (firestoreActive && db) {
         try {
-          await setDoc(doc(db, 'listings', targetId), gameData);
+          await setDoc(doc(db, 'games', targetId), gameData);
         } catch (fsErr) {
           console.warn('Cloud sync note:', fsErr);
+          showToast('Saved locally. Cloud sync will retry when available.');
         }
       }
 
-      const bucketLetter = getTitleBucketLetter(title);
       activeLetter = 'ALL';
       renderAZButtons();
       renderCatalog();
       closeModal('creatorModal');
 
       if (!editingId) {
-        addNotification('message', `Added under [${bucketLetter}] • 0 Removed`, `${gameData.title} added to A–Z (${bucketLetter}) at $2.99 flat.`);
+        addNotification('message', 'New Listing Published', `${gameData.title} listed at $2.99 flat (0% commission).`);
         playNewMessageSound();
-        showToast(`Added "${gameData.title}" under [${bucketLetter}] — no old posts removed!`);
+        showToast(`Published "${gameData.title}" at $2.99!`);
       } else {
-        showToast(`Updated "${gameData.title}" under [${bucketLetter}]!`);
+        showToast(`Updated "${gameData.title}"!`);
       }
     }
 
@@ -2385,24 +2341,27 @@
         showToast('Only the verified Admin can delete listings.');
         return;
       }
-      deletedListingIds.add(id);
-      saveToStorage(STORAGE_KEYS.deletedIds, Array.from(deletedListingIds));
+
       games = games.filter(g => g.id !== id);
       saveToStorage(STORAGE_KEYS.listings, games);
+      renderAZButtons();
+      renderCatalog();
 
       if (firestoreActive && db) {
         try {
-          await deleteDoc(doc(db, 'listings', id));
+          await deleteDoc(doc(db, 'games', id));
         } catch (fsErr) {
           console.warn('Cloud delete note:', fsErr);
+          showToast('Removed locally. Cloud sync will retry when available.');
         }
       }
 
-      renderAZButtons();
-      renderCatalog();
       showToast('Listing removed.');
     }
 
+    // =========================================================================
+    // ELDORADO-STYLE BLACK MESSAGES & NOTIFICATION BELL
+    // =========================================================================
     function toggleChatDrawer(open) {
       const drawer = document.getElementById('chatDrawer');
       const backdrop = document.getElementById('chatDrawerBackdrop');
@@ -2411,7 +2370,6 @@
         backdrop.classList.remove('hidden');
         document.getElementById('msgUnreadBadge').textContent = '0';
         document.getElementById('msgUnreadBadge').classList.add('hidden');
-        updateChatAuthGate();
         renderMessages();
       } else {
         drawer.classList.add('translate-x-full');
@@ -2436,167 +2394,12 @@
       }
     }
 
-    function buildThreadsList() {
-      const map = new Map();
-
-      messages.forEach((m) => {
-        const tId = m.threadId || m.senderId || 'storefront-help';
-        if (!map.has(tId)) {
-          map.set(tId, {
-            threadId: tId,
-            buyerId: m.sender === 'buyer' ? (m.senderId || tId) : tId,
-            name: m.senderName || (tId === 'storefront-help' ? 'GameVault_PCc' : `Buyer #${tId.slice(0, 5)}`),
-            email: m.senderEmail || '',
-            photo: m.senderPhoto || '',
-            lastText: m.text,
-            lastTime: m.time || '',
-            lastAt: m.createdAt || 0
-          });
-        }
-        const entry = map.get(tId);
-        if ((m.createdAt || 0) >= (entry.lastAt || 0)) {
-          entry.lastText = m.text;
-          entry.lastTime = m.time || '';
-          entry.lastAt = m.createdAt || 0;
-        }
-        if (m.sender === 'buyer') {
-          if (m.senderName) entry.name = m.senderName;
-          if (m.senderEmail) entry.email = m.senderEmail;
-          if (m.senderPhoto) entry.photo = m.senderPhoto;
-          if (m.senderId) entry.buyerId = m.senderId;
-        }
-      });
-
-      if (currentUser && !isAdminUser()) {
-        const myId = currentUser.uid;
-        if (!map.has(myId)) {
-          map.set(myId, {
-            threadId: myId,
-            buyerId: myId,
-            name: getUserLabel(currentUser),
-            email: currentUser.email || '',
-            photo: currentUser.photoURL || '',
-            lastText: 'Start your private chat with GameVault_PCc',
-            lastTime: 'Now',
-            lastAt: Date.now()
-          });
-        }
-      }
-
-      if (isAdminUser() && map.size === 0) {
-        map.set('storefront-help', {
-          threadId: 'storefront-help',
-          buyerId: 'storefront-help',
-          name: 'Storefront Support',
-          email: '',
-          photo: '',
-          lastText: 'Waiting for buyer messages...',
-          lastTime: '',
-          lastAt: 0
-        });
-      }
-
-      const arr = Array.from(map.values());
-      if (!isAdminUser() && currentUser) {
-        return arr.filter(t => t.threadId === currentUser.uid);
-      }
-      return arr.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
-    }
-
-    function selectChatThread(threadId) {
-      selectedThreadId = threadId;
-      threadUnreadCounts[threadId] = 0;
-      renderMessages();
-    }
-
-    function renderAvatarEl(name, photo, sizeCls = 'w-8 h-8', textCls = 'text-xs') {
-      if (photo) {
-        return `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="${sizeCls} rounded-full object-cover border border-white/15 shrink-0" />`;
-      }
-      const initial = getInitialLetter(name);
-      return `<div class="${sizeCls} rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-bold ${textCls} flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>`;
-    }
-
     function renderMessages() {
-      if (!currentUser) return;
-
-      const threads = buildThreadsList();
-      if (!selectedThreadId || !threads.some(t => t.threadId === selectedThreadId)) {
-        selectedThreadId = threads[0]?.threadId || currentUser.uid;
-      }
-
-      const sidebar = document.getElementById('chatThreadSidebar');
-      const threadListEl = document.getElementById('chatThreadList');
-      document.getElementById('threadCountLabel').textContent = String(threads.length);
-
-      if (!isAdminUser() && threads.length <= 1) {
-        sidebar.classList.add('hidden');
-      } else {
-        sidebar.classList.remove('hidden');
-      }
-
-      threadListEl.innerHTML = threads.map((t) => {
-        const isSelected = t.threadId === selectedThreadId;
-        const unread = threadUnreadCounts[t.threadId] || 0;
-        const online = isPresenceOnline(t.buyerId);
-        return `
-          <div class="relative p-2.5 cursor-pointer transition ${isSelected ? 'bg-emerald-500/12 border-l-2 border-emerald-400' : 'hover:bg-white/5'}" onclick="selectChatThread('${escapeAttr(t.threadId)}')">
-            ${unread > 0 ? `
-              <span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-extrabold inline-block mb-1 shadow">
-                ${unread} NEW
-              </span>
-            ` : ''}
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="relative shrink-0">
-                ${renderAvatarEl(t.name, t.photo, 'w-8 h-8', 'text-xs')}
-                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#07090d]"></span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</span>
-                  <span class="text-[9px] text-slate-500 shrink-0">${escapeHtml(t.lastTime)}</span>
-                </div>
-                <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(t.lastText)}</p>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const activeThread = threads.find(t => t.threadId === selectedThreadId) || {
-        threadId: currentUser.uid,
-        buyerId: currentUser.uid,
-        name: getUserLabel(currentUser),
-        photo: currentUser.photoURL || ''
-      };
-
-      const headerAvatarWrap = document.getElementById('activeThreadAvatar');
-      headerAvatarWrap.outerHTML = `<div id="activeThreadAvatar">${renderAvatarEl(activeThread.name, activeThread.photo, 'w-8 h-8', 'text-xs')}</div>`;
-
-      document.getElementById('activeThreadTitle').textContent = isAdminUser() ? activeThread.name : 'GameVault_PCc';
-      const targetPresenceUid = isAdminUser() ? activeThread.buyerId : null;
-      const isOnline = isAdminUser() ? isPresenceOnline(targetPresenceUid) : true;
-      const statusDot = document.getElementById('activeThreadStatusDot');
-      const statusText = document.getElementById('activeThreadPresenceText');
-      statusDot.className = `absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#080a0f]`;
-      statusText.textContent = isAdminUser() ? formatPresenceText(targetPresenceUid) : 'Online';
-      statusText.className = `text-[10px] font-medium truncate ${isOnline ? 'text-emerald-400' : 'text-slate-400'}`;
-      document.getElementById('activeThreadBadge').textContent = isAdminUser() ? (activeThread.email || 'Buyer') : 'Private Thread';
-
-      const threadMsgs = messages.filter(m => {
-        const mThread = m.threadId || m.senderId || 'storefront-help';
-        return mThread === selectedThreadId;
-      });
-
       const container = document.getElementById('chatMessages');
-      if (!threadMsgs.length) {
-        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">No messages in this thread yet. Send a message below.</div>`;
-        return;
-      }
-
-      container.innerHTML = threadMsgs.map(m => {
+      container.innerHTML = messages.map(m => {
         const isSeller = m.sender === 'seller';
         if (isSeller) {
+          // Outgoing / Seller messages display "GameVault_PCc" + small Steam logo badge
           return `
             <div class="flex flex-col items-end space-y-1">
               <div class="flex items-center gap-1.5 px-1">
@@ -2612,12 +2415,10 @@
             </div>
           `;
         }
-        const buyerLabel = m.senderName || 'Buyer';
         return `
           <div class="flex flex-col items-start space-y-1">
             <div class="flex items-center gap-1.5 px-1">
-              ${renderAvatarEl(buyerLabel, m.senderPhoto, 'w-4 h-4', 'text-[9px]')}
-              <span class="text-[10px] font-bold text-slate-300">${escapeHtml(buyerLabel)}</span>
+              <span class="text-[10px] font-bold text-slate-300">You (Buyer)</span>
               <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
             </div>
             <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-[#161922] border border-white/10 text-xs text-slate-200 leading-relaxed">
@@ -2629,45 +2430,22 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    async function pushChatMessage(sender, text, explicitThreadId = null) {
-      if (!currentUser) {
-        showToast('Please sign in with Google before sending messages.');
-        return null;
-      }
-
+    async function pushChatMessage(sender, text) {
       const id = 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const targetThread = isAdminUser()
-        ? (explicitThreadId || selectedThreadId || currentUser.uid)
-        : currentUser.uid;
+      const msg = { id, sender, text, time: now, createdAt: Date.now() };
 
-      if (!selectedThreadId) {
-        selectedThreadId = targetThread;
-      }
-
-      const msg = {
-        id,
-        sender,
-        senderId: currentUser.uid,
-        threadId: targetThread,
-        senderName: sender === 'seller' ? 'GameVault_PCc' : getUserLabel(currentUser),
-        senderEmail: currentUser.email || '',
-        senderPhoto: sender === 'seller' ? '' : (currentUser.photoURL || ''),
-        text,
-        time: now,
-        createdAt: Date.now()
-      };
-
+      // Optimistic local update for instant UI feedback
       messages.push(msg);
       knownChatIds.add(id);
       saveToStorage(STORAGE_KEYS.messages, messages);
       renderMessages();
 
+      // Real-time sync to Firestore when available (silent fallback to local cache)
       if (chatFirestoreActive && db) {
         try {
           pendingLocalChatIds.add(id);
-          await setDoc(doc(db, 'chat_messages', id), msg);
-          await writePresence(true);
+          await setDoc(doc(db, 'chatMessages', id), msg);
         } catch (err) {
           console.warn('Chat write fallback to local:', err);
           pendingLocalChatIds.delete(id);
@@ -2679,41 +2457,28 @@
     }
 
     function sendQuickChatPrompt(text) {
-      if (!currentUser) {
-        toggleChatDrawer(true);
-        showToast('Sign in with Google first to send a message.');
-        return;
-      }
-      if (!isAdminUser()) {
-        chatSenderRole = 'buyer';
-        setChatSenderRole('buyer');
-      }
+      chatSenderRole = 'buyer';
+      setChatSenderRole('buyer');
       document.getElementById('chatInput').value = text;
       handleChatSubmit({ preventDefault: () => {} });
     }
 
     async function handleChatSubmit(e) {
       e.preventDefault();
-      if (!currentUser) {
-        toggleChatDrawer(true);
-        showToast('Please sign in with Google to chat.');
-        return;
-      }
-
       const input = document.getElementById('chatInput');
       const text = (input.value || '').trim();
       if (!text) return;
       input.value = '';
 
-      const activeTid = isAdminUser() ? selectedThreadId : currentUser.uid;
-      await pushChatMessage(chatSenderRole, text, activeTid);
+      await pushChatMessage(chatSenderRole, text);
       playNewMessageSound();
 
-      if (chatSenderRole === 'buyer' && text.trim().length > 3) {
+      // Targeted auto-replies only when a buyer asks about price, wallet/payment, 0% commission, or 2-day hold
+      if (chatSenderRole === 'buyer') {
         const reply = buildSmartSellerReply(text);
         if (reply) {
           setTimeout(async () => {
-            await pushChatMessage('seller', reply, activeTid);
+            await pushChatMessage('seller', reply);
             playNewMessageSound();
             if (!chatFirestoreActive) {
               addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
@@ -2795,6 +2560,9 @@
       toggleChatDrawer(true);
     }
 
+    // =========================================================================
+    // MODAL & UTILITY HELPERS
+    // =========================================================================
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
     }
@@ -2836,13 +2604,18 @@
       }
     });
 
-    window.addEventListener('pagehide', () => {
-      writePresence(false);
-    });
-    window.addEventListener('beforeunload', () => {
-      writePresence(false);
-    });
+    // Guard image/media load errors so cache/network issues never break the page
+    document.addEventListener('error', (e) => {
+      try {
+        const t = e.target;
+        if (t && t.tagName === 'IMG') {
+          t.onerror = null;
+          t.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="100%" height="100%" fill="#0b0e14"/><rect x="1" y="1" width="318" height="178" fill="none" stroke="#334155"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="Arial,sans-serif" font-size="14">Image unavailable</text></svg>');
+        }
+      } catch {}
+    }, true);
 
+    // Expose functions to global window for inline HTML handlers inside ES module
     Object.assign(window, {
       handleGoogleSignIn,
       handleGoogleSignOut,
@@ -2874,18 +2647,20 @@
       handleNotifClick,
       toggleChatDrawer,
       setChatSenderRole,
-      selectChatThread,
       sendQuickChatPrompt,
       handleChatSubmit,
       openModal,
       closeModal
     });
 
+    // =========================================================================
+    // INIT
+    // =========================================================================
     updateSoundUI();
     renderAZButtons();
     renderCatalog();
     renderNotifications();
-    updateChatAuthGate();
+    renderMessages();
     initFirebaseAndSync();
   </script>
 </body>
