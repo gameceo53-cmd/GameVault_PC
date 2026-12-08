@@ -281,7 +281,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-md bg-rose-500/90 text-white text-[11px] font-bold uppercase tracking-wider shadow">Featured Drop</span>
             <span class="px-2.5 py-1 rounded-md bg-black/75 border border-white/15 text-cyan-300 text-[11px] font-semibold backdrop-blur">
-              Hover Any Card For Action Clip
+              A–Z Verified PC Game Accounts
             </span>
           </div>
           <div class="flex items-center gap-1.5 bg-black/75 border border-emerald-400/40 px-2.5 py-1 rounded-md backdrop-blur">
@@ -297,18 +297,18 @@
             <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">2-DAY TEST HOLD</span>
           </div>
           <h1 id="heroTitle" class="font-display text-3xl sm:text-5xl font-bold text-white leading-none uppercase">
-            Elden Ring: Shadow of the Erdtree
+            GameVault_PCc Official Store
           </h1>
           <p id="heroDesc" class="text-sm text-slate-300 line-clamp-2">
-            Full Game Accounts access with instant credentials, zero buyer fees, and a 48-hour testing guarantee. Hover any release card below to preview peak combat highlights.
+            Full PC Game Accounts with instant credentials, $2.99 flat pricing, zero buyer fees, and a 48-hour testing guarantee across our live A–Z catalog.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button id="heroBuyBtn" onclick="openCheckoutById('elden-ring')" class="gv-sheen px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition cursor-pointer">
+            <button id="heroBuyBtn" onclick="openCheckoutFirst()" class="gv-sheen px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition cursor-pointer">
               <span>Instant Buy — $2.99</span>
               <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-black/15">0% Fee</span>
             </button>
-            <button id="heroInspectBtn" onclick="openDetailById('elden-ring')" class="gv-sheen px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition cursor-pointer">
-              Screenshots &amp; Specs
+            <button id="heroInspectBtn" onclick="document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' })" class="gv-sheen px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition cursor-pointer">
+              Browse A–Z Catalog
             </button>
           </div>
         </div>
@@ -414,9 +414,9 @@
       <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
       <div id="emptyCatalog" class="hidden text-center py-16 bg-[#0b0e14] border border-white/10 rounded-2xl">
-        <p class="text-slate-300 font-semibold text-base">No Game Accounts matched your A–Z or search filter.</p>
-        <p class="text-xs text-slate-500 mt-1">Try another letter or reset the filter.</p>
-        <button onclick="resetAZFilter()" class="gv-sheen mt-4 px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs cursor-pointer">Reset A–Z Filter</button>
+        <p class="text-slate-300 font-semibold text-base">No Game Accounts posted under this filter yet.</p>
+        <p class="text-xs text-slate-500 mt-1">Admin listings published to Firestore appear here automatically for all buyers.</p>
+        <button onclick="resetAZFilter()" class="gv-sheen mt-4 px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs cursor-pointer">Show All (A–Z)</button>
       </div>
     </section>
 
@@ -484,10 +484,67 @@
             <span class="text-amber-400 text-xs">★★★★★</span>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            "Love the hover highlight clips so you can immediately see gameplay before buying. Clean A–Z list, instant copy wallet, no hidden 1% fee tricks."
+            "Clean A–Z list, instant copy wallet, and no hidden 1% fee tricks — paid $2.99 via Trust Wallet and played within 5 minutes."
           </p>
           <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
             <span>✓ Verified GameVault_PCc Order</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center">R</div>
+              <div>
+                <div class="text-xs font-bold text-white">RayanGamer_PK</div>
+                <div class="text-[10px] text-slate-500">Repeat Buyer • 14+ Games Purchased</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "At first I honestly thought this might be a scam, so I sent a small test payment just to see. I 100% received 2 games right away, enjoyed both on my PC, and since then I've bought around 14 more games here. Easily the best PC gaming site for me."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified Repeat Buyer • 14+ Orders</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-indigo-500/20 text-indigo-300 font-bold text-xs flex items-center justify-center">C</div>
+              <div>
+                <div class="text-xs font-bold text-white">Callum_UK</div>
+                <div class="text-[10px] text-slate-500">United Kingdom • Mafia II Full Access</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "I'm from the UK and my mate put me onto GameVault_PCc. Steam wanted way too much for Mafia II, so we grabbed full game access here for $2.99 flat. My mate has already picked up over 50 games from this site and shares it with all our friends — zero risk of your payment getting stuck thanks to the 2-day testing hold."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified UK Buyer • 2-Day Hold Protected</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-teal-500/20 text-teal-300 font-bold text-xs flex items-center justify-center">L</div>
+              <div>
+                <div class="text-xs font-bold text-white">Liam_LDN</div>
+                <div class="text-[10px] text-slate-500">United Kingdom • 20+ Games Completed</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Sharing my experience too — other marketplaces kept suspending accounts and big stores charge crazy prices. Since finding GameVault_PCc we've picked up around 20 games here and haven't gone anywhere else because $2.99 flat with real human Live Chat support is unbeatable."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Repeat UK Customer • ~20 Games Purchased</span>
           </div>
         </article>
       </div>
@@ -775,22 +832,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-300">Genre / Tag</label>
-            <input id="createTag" type="text" value="ACTION PC" placeholder="e.g. OPEN WORLD, RPG, CO-OP" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
-          </div>
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-300">Highlight Clip (Optional Video URL or File)</label>
-            <div class="flex gap-1.5">
-              <input id="createClipUrl" type="url" placeholder="https://...mp4 (optional)" class="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
-              <label class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-cyan-300 cursor-pointer shrink-0">
-                Upload
-                <input type="file" accept="video/*" class="hidden" onchange="handleMediaUpload(this, 'clip')" />
-              </label>
-            </div>
-            <span id="clipUploadStatus" class="text-[10px] text-slate-500 block">If empty, hover smoothly animates your images.</span>
-          </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-300">Genre / Tag</label>
+          <input id="createTag" type="text" value="ACTION PC" placeholder="e.g. OPEN WORLD, RPG, CO-OP, FPS" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
         </div>
 
         <div class="space-y-1.5">
@@ -900,240 +944,20 @@
 
     const WALLET_ADDRESS = '0x594e3327717efECB8A96E747fC714bCAE4D71Dc5';
     const STORAGE_KEYS = {
-      listings: 'gv_pcc_listings_v2',
-      deletedIds: 'gv_pcc_deleted_ids_v2',
+      listings: 'gv_pcc_listings_v4',
+      deletedIds: 'gv_pcc_deleted_ids_v4',
       messages: 'gv_pcc_messages_v2',
       notifications: 'gv_pcc_notifs_v2',
       muted: 'gv_pcc_muted_v2'
     };
 
-    const DEFAULT_GAMES = [
-      {
-        id: 'armored-core-6',
-        title: 'Armored Core VI: Fires of Rubicon',
-        tag: 'MECH ACTION',
-        description: 'High-speed custom mech combat Game Account. Full campaign + arena battles unlocked, zero commission, protected by our 2-Day Hold testing window.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/38854326/16516429_3840_2160_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/30820142/pexels-photo-30820142.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/7661484/pexels-photo-7661484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/8108281/pexels-photo-8108281.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1001
-      },
-      {
-        id: 'assassins-creed-mirage',
-        title: "Assassin's Creed Mirage: Deluxe",
-        tag: 'STEALTH ACTION',
-        description: "Full Ubisoft PC Game Account access featuring Baghdad stealth parkour and Deluxe gear pack. $2.99 flat with 0% commission & 2-Day Hold.",
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1002
-      },
-      {
-        id: 'baldurs-gate-3',
-        title: "Baldur's Gate 3: Digital Deluxe",
-        tag: 'CRPG • CO-OP',
-        description: 'Award-winning tactical RPG Game Account. Play solo or co-op campaigns with instant login delivery and 48-hour testing guarantee.',
-        price: 2.99,
-        clipStart: 2.0,
-        clipUrl: 'https://videos.pexels.com/video-files/36139323/15325949_3840_2160_25fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1003
-      },
-      {
-        id: 'black-myth-wukong',
-        title: 'Black Myth: Wukong',
-        tag: 'ACTION RPG',
-        description: 'Mythological boss-rush action RPG Game Account. Ultra-crisp visuals, full offline & cloud save support, flat $2.99 with 0% buyer fee.',
-        price: 2.99,
-        clipStart: 1.0,
-        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/28971585/pexels-photo-28971585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29373181/pexels-photo-29373181.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/31971483/pexels-photo-31971483.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1004
-      },
-      {
-        id: 'cyberpunk-2077',
-        title: 'Cyberpunk 2077: Phantom Liberty',
-        tag: 'OPEN WORLD SCI-FI',
-        description: 'CD PROJEKT RED Night City edition + Phantom Liberty expansion. Full PC Game Account ready for ray-tracing & overdrive benchmarks.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/30756137/13156791_1920_1080_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/8108229/pexels-photo-8108229.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/27944996/pexels-photo-27944996.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1005
-      },
-      {
-        id: 'doom-eternal',
-        title: 'DOOM Eternal: Year One Edition',
-        tag: 'ARENA FPS',
-        description: 'Relentless demon-slaying FPS + Ancient Gods DLC. Runs at 144+ FPS on mid-range rigs. Backed by our 2-Day Testing Hold.',
-        price: 2.99,
-        clipStart: 2.0,
-        clipUrl: 'https://videos.pexels.com/video-files/35164032/14895482_3840_2160_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1006
-      },
-      {
-        id: 'elden-ring',
-        title: 'Elden Ring: Shadow of the Erdtree',
-        tag: 'SOULSLIKE RPG',
-        description: 'FromSoftware masterpiece including Shadow of the Erdtree expansion. Instant Game Account credentials, $2.99 flat, zero buyer commission.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/33495782/14247508_3840_2160_24fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/31971487/pexels-photo-31971487.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/37100575/pexels-photo-37100575.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/30097109/pexels-photo-30097109.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1007
-      },
-      {
-        id: 'forza-horizon-5',
-        title: 'Forza Horizon 5: Premium',
-        tag: 'RACING SIM',
-        description: 'PC racing festival Game Account with Hot Wheels & Rally Adventure expansions. Instant delivery + 2-Day test guarantee.',
-        price: 2.99,
-        clipStart: 2.0,
-        clipUrl: 'https://videos.pexels.com/video-files/6498975/6498975-uhd_3840_2160_25fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/6498715/pexels-photo-6498715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/30820142/pexels-photo-30820142.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/9072336/pexels-photo-9072336.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1008
-      },
-      {
-        id: 'god-of-war-ragnarok',
-        title: 'God of War Ragnarök: PC Edition',
-        tag: 'ACTION ADVENTURE',
-        description: 'Norse saga PC Game Account with unlocked framerates & DLSS/FSR3. Zero buyer fees, flat $2.99.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/7849771/7849771-uhd_4096_2160_25fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/29223328/pexels-photo-29223328.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/18585433/pexels-photo-18585433.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1009
-      },
-      {
-        id: 'gta-v-enhanced',
-        title: 'Grand Theft Auto V: Premium Edition',
-        tag: 'OPEN WORLD ACTION',
-        description: 'Full Rockstar PC Game Account access with Story Mode + Criminal Enterprise Starter Pack. $2.99 flat, 0% buyer fee, 2-Day Hold included.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/30756137/13156791_1920_1080_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/8108229/pexels-photo-8108229.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/6498715/pexels-photo-6498715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1010
-      },
-      {
-        id: 'helldivers-2',
-        title: 'Helldivers 2: Super Citizen',
-        tag: 'CO-OP SHOOTER',
-        description: 'Squad-based galactic warfare Game Account. Instant delivery, full 2-day testing window, and 24/7 Live Chat assistance.',
-        price: 2.99,
-        clipStart: 2.0,
-        clipUrl: 'https://videos.pexels.com/video-files/38854326/16516429_3840_2160_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/7661484/pexels-photo-7661484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/20434854/pexels-photo-20434854.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/8108281/pexels-photo-8108281.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1011
-      },
-      {
-        id: 'monster-hunter-wilds',
-        title: 'Monster Hunter Wilds: Deluxe',
-        tag: 'CO-OP HUNTING',
-        description: 'Next-gen monster hunting Game Account. Smooth weapon highlight action, $2.99 fixed with 0% commission.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/36139323/15325949_3840_2160_25fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/6369604/pexels-photo-6369604.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1012
-      },
-      {
-        id: 'red-dead-redemption-2',
-        title: 'Red Dead Redemption 2: Ultimate',
-        tag: 'OPEN WORLD WESTERN',
-        description: 'Full Rockstar PC Game Account access with Ultimate Edition bonuses, 4K textures, and 2-Day Hold testing protection.',
-        price: 2.99,
-        clipStart: 1.0,
-        clipUrl: 'https://videos.pexels.com/video-files/7849771/7849771-uhd_4096_2160_25fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/18585433/pexels-photo-18585433.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/30097109/pexels-photo-30097109.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29223328/pexels-photo-29223328.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1013
-      },
-      {
-        id: 'resident-evil-4',
-        title: 'Resident Evil 4 Remake: Separate Ways',
-        tag: 'SURVIVAL HORROR',
-        description: 'Survival horror classic rebuilt in RE Engine + Separate Ways DLC. Test for 2 full days under our Buyer Hold Shield.',
-        price: 2.99,
-        clipStart: 1.0,
-        clipUrl: 'https://videos.pexels.com/video-files/35164032/14895482_3840_2160_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/37100575/pexels-photo-37100575.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1014
-      },
-      {
-        id: 'sekiro-shadows',
-        title: 'Sekiro: Shadows Die Twice GOTY',
-        tag: 'SAMURAI ACTION',
-        description: 'Precision shinobi sword combat Game Account. Flat $2.99, 0% extra fees, instant delivery.',
-        price: 2.99,
-        clipStart: 1.5,
-        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
-        images: [
-          'https://images.pexels.com/photos/31971483/pexels-photo-31971483.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/29373181/pexels-photo-29373181.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
-          'https://images.pexels.com/photos/28971585/pexels-photo-28971585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
-        ],
-        createdAt: 1015
-      }
-    ];
+    // Clear legacy cached sample games from older versions so Firestore is the sole source of truth
+    try {
+      localStorage.removeItem('gv_pcc_listings_v2');
+      localStorage.removeItem('gv_pcc_deleted_ids_v2');
+    } catch {}
+
+    const DEFAULT_GAMES = [];
 
     const DEFAULT_MESSAGES = [
       {
@@ -1167,7 +991,7 @@
     ];
 
     let deletedListingIds = new Set(loadFromStorage(STORAGE_KEYS.deletedIds, []));
-    let games = mergeGamesLists(loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES), DEFAULT_GAMES);
+    let games = mergeGamesLists(loadFromStorage(STORAGE_KEYS.listings, []));
     let messages = loadFromStorage(STORAGE_KEYS.messages, DEFAULT_MESSAGES);
     let notifications = loadFromStorage(STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS);
     let isMuted = loadFromStorage(STORAGE_KEYS.muted, false);
@@ -1453,38 +1277,30 @@
             const listingsCol = collection(db, 'listings');
             const snap = await getDocs(listingsCol);
 
-            if (!snap.empty) {
-              const remoteGames = [];
-              snap.forEach((docSnap) => {
-                const data = docSnap.data();
-                if (data && data.title) {
-                  remoteGames.push({ id: docSnap.id, ...data });
-                }
-              });
-              if (remoteGames.length > 0) {
-                games = mergeGamesLists(remoteGames, games, DEFAULT_GAMES);
-                saveToStorage(STORAGE_KEYS.listings, games);
-                renderAZButtons();
-                renderCatalog();
+            const initialRemote = [];
+            snap.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.title) {
+                initialRemote.push({ id: docSnap.id, ...data });
               }
-            }
+            });
+            games = mergeGamesLists(initialRemote);
+            saveToStorage(STORAGE_KEYS.listings, games);
+            renderAZButtons();
+            renderCatalog();
 
             onSnapshot(listingsCol, (snapshot) => {
-              if (!snapshot.empty) {
-                const live = [];
-                snapshot.forEach((docSnap) => {
-                  const d = docSnap.data();
-                  if (d && d.title) {
-                    live.push({ id: docSnap.id, ...d });
-                  }
-                });
-                if (live.length > 0) {
-                  games = mergeGamesLists(live, games, DEFAULT_GAMES);
-                  saveToStorage(STORAGE_KEYS.listings, games);
-                  renderAZButtons();
-                  renderCatalog();
+              const live = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data();
+                if (d && d.title) {
+                  live.push({ id: docSnap.id, ...d });
                 }
-              }
+              });
+              games = mergeGamesLists(live);
+              saveToStorage(STORAGE_KEYS.listings, games);
+              renderAZButtons();
+              renderCatalog();
             }, () => {
               firestoreActive = false;
             });
@@ -1846,7 +1662,6 @@
 
       grid.innerHTML = list.map(game => {
         const thumb = (game.images && game.images[0]) || '';
-        const hasClip = Boolean(game.clipUrl);
         const bucket = getTitleBucketLetter(game.title);
         return `
           <article
@@ -1861,16 +1676,6 @@
                 loading="lazy"
                 class="card-poster w-full h-full object-cover transition duration-500"
               />
-              ${hasClip ? `
-                <video
-                  class="card-clip absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"
-                  muted
-                  playsinline
-                  preload="none"
-                  data-src="${escapeHtml(game.clipUrl)}"
-                  data-start="${game.clipStart || 1.5}"
-                ></video>
-              ` : ''}
 
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
                 <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-white/15 text-[10px] font-bold text-cyan-300 uppercase">
@@ -1881,11 +1686,9 @@
                 </span>
               </div>
 
-              <div class="clip-indicator hidden absolute bottom-2 left-2.5 z-10 px-2 py-0.5 rounded bg-rose-500/90 text-white text-[10px] font-bold uppercase tracking-wider items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-                <span>${hasClip ? 'Highlight Clip' : 'Gallery Preview'}</span>
+              <div class="clip-indicator hidden absolute bottom-2 left-2.5 z-10 px-2 py-0.5 rounded bg-emerald-500/90 text-black text-[10px] font-bold uppercase tracking-wider items-center gap-1.5">
+                <span>Gallery Preview</span>
               </div>
-              <div class="clip-bar hidden absolute bottom-0 left-0 right-0 h-1 bg-emerald-400 z-10 clip-progress-active"></div>
             </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -2034,27 +1837,11 @@
       setDetailStageImage(imgs[0]);
 
       const thumbsEl = document.getElementById('detailThumbs');
-      let thumbButtons = imgs.slice(0, 3).map((src, idx) => `
+      thumbsEl.innerHTML = imgs.slice(0, 3).map((src, idx) => `
         <button onclick="setDetailStageImage('${escapeAttr(src)}')" class="aspect-video rounded-lg overflow-hidden border border-white/15 hover:border-emerald-400 cursor-pointer bg-black">
           <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
         </button>
       `).join('');
-
-      if (game.clipUrl) {
-        thumbButtons += `
-          <button onclick="setDetailStageVideo('${escapeAttr(game.clipUrl)}')" class="aspect-video rounded-lg overflow-hidden border border-rose-500/50 hover:border-rose-400 bg-rose-500/15 flex flex-col items-center justify-center text-rose-300 text-[11px] font-bold cursor-pointer">
-            <span>▶ Play</span>
-            <span>Highlight Clip</span>
-          </button>
-        `;
-      } else {
-        thumbButtons += `
-          <div class="aspect-video rounded-lg border border-white/10 bg-black/50 flex items-center justify-center text-[10px] text-slate-500 text-center px-1">
-            No Clip Attached
-          </div>
-        `;
-      }
-      thumbsEl.innerHTML = thumbButtons;
       openModal('detailModal');
     }
 
@@ -2077,8 +1864,31 @@
       openModal('checkoutModal');
     }
 
+    function openCheckoutFirst() {
+      if (games.length > 0) {
+        openCheckoutById(games[0].id);
+      } else {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        showToast('Browse available listings below or open Live Chat.');
+      }
+    }
+
     function openWalletGuideModal() {
-      openCheckoutById(games[0]?.id || 'elden-ring');
+      if (games.length > 0) {
+        openCheckoutById(games[0].id);
+      } else {
+        currentCheckoutGame = {
+          id: 'storefront-deposit',
+          title: 'GameVault_PCc Account Credit ($2.99)',
+          images: ['https://images.pexels.com/photos/31971487/pexels-photo-31971487.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200']
+        };
+        document.getElementById('checkoutGameTitle').textContent = currentCheckoutGame.title;
+        document.getElementById('checkoutThumb').src = currentCheckoutGame.images[0];
+        document.getElementById('checkoutTxInput').value = '';
+        selectPaymentRail(selectedRail);
+        renderWalletQrSvg();
+        openModal('checkoutModal');
+      }
     }
 
     function selectPaymentRail(rail) {
@@ -2184,14 +1994,13 @@
         showToast('Admin sign-in required.');
         return;
       }
-      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      uploadedMediaDraft = { img1: '', img2: '', img3: '' };
       document.getElementById('editingGameId').value = '';
       document.getElementById('creatorModalTitle').textContent = 'GameVault_PCc Admin Listing Creator';
       document.getElementById('creatorSubmitBtn').textContent = 'Publish Listing ($2.99 Flat)';
       document.getElementById('createTitle').value = '';
       document.getElementById('createTag').value = 'ACTION PC';
       document.getElementById('createDesc').value = '';
-      document.getElementById('createClipUrl').value = '';
       document.getElementById('createImg1').value = '';
       document.getElementById('createImg2').value = '';
       document.getElementById('createImg3').value = '';
@@ -2199,7 +2008,6 @@
       document.getElementById('previewImg2').src = 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
       document.getElementById('previewImg3').src = 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
       document.getElementById('creatorErrorBox').classList.add('hidden');
-      document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
       openModal('creatorModal');
     }
 
@@ -2211,20 +2019,13 @@
       const game = games.find(g => g.id === id);
       if (!game) return;
 
-      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      uploadedMediaDraft = { img1: '', img2: '', img3: '' };
       document.getElementById('editingGameId').value = game.id;
       document.getElementById('creatorModalTitle').textContent = 'Admin Edit Listing';
       document.getElementById('creatorSubmitBtn').textContent = 'Save Changes ($2.99 Flat)';
       document.getElementById('createTitle').value = game.title || '';
       document.getElementById('createTag').value = game.tag || 'GAME ACCOUNT';
       document.getElementById('createDesc').value = game.description || '';
-      document.getElementById('createClipUrl').value = (game.clipUrl && !game.clipUrl.startsWith('data:')) ? game.clipUrl : '';
-      if (game.clipUrl && game.clipUrl.startsWith('data:')) {
-        uploadedMediaDraft.clip = game.clipUrl;
-        document.getElementById('clipUploadStatus').textContent = 'Uploaded clip attached.';
-      } else {
-        document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
-      }
 
       const imgs = game.images || [];
       [0, 1, 2].forEach(idx => {
@@ -2249,24 +2050,42 @@
       }
     }
 
-    function handleMediaUpload(input, target) {
+    function compressImageDataUrl(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(reader.result);
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMediaUpload(input, target) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = reader.result;
-        if (target === 'clip') {
-          uploadedMediaDraft.clip = result;
-          document.getElementById('createClipUrl').value = '';
-          document.getElementById('clipUploadStatus').textContent = `Clip attached: ${file.name}`;
-        } else {
-          const slot = target.replace('img', '');
-          uploadedMediaDraft[target] = result;
-          document.getElementById(`createImg${slot}`).value = '';
-          document.getElementById(`previewImg${slot}`).src = result;
-        }
-      };
-      reader.readAsDataURL(file);
+      try {
+        const compressed = await compressImageDataUrl(file, 960, 0.78);
+        const slot = target.replace('img', '');
+        uploadedMediaDraft[target] = compressed;
+        document.getElementById(`createImg${slot}`).value = '';
+        document.getElementById(`previewImg${slot}`).src = compressed;
+      } catch (err) {
+        showToast('Image upload failed: ' + (err?.message || 'Try another image'));
+      }
     }
 
     async function submitListingForm(e) {
@@ -2285,7 +2104,6 @@
       const img1 = uploadedMediaDraft.img1 || document.getElementById('createImg1').value.trim() || 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
       const img2 = uploadedMediaDraft.img2 || document.getElementById('createImg2').value.trim() || 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
       const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
-      const clipUrl = uploadedMediaDraft.clip || document.getElementById('createClipUrl').value.trim();
 
       const uniqueSuffix = Math.random().toString(36).slice(2, 7);
       const targetId = editingId || ('gv-' + Date.now() + '-' + uniqueSuffix);
@@ -2302,8 +2120,6 @@
         tag: tag.toUpperCase(),
         description: desc,
         price: 2.99,
-        clipStart: existing?.clipStart || 0.5,
-        clipUrl,
         images: [img1, img2, img3],
         createdAt: existing?.createdAt || Date.now()
       };
@@ -2814,6 +2630,7 @@
       setDetailStageImage,
       setDetailStageVideo,
       openCheckoutById,
+      openCheckoutFirst,
       openWalletGuideModal,
       selectPaymentRail,
       copyWalletAddress,
