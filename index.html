@@ -2636,4 +2636,134 @@
     }
 
     function markAllNotificationsRead() {
-      notifications.forEach(
+      notifications.forEach(n => { n.read = true; });
+      saveToStorage(STORAGE_KEYS.notifications, notifications);
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+
+      const list = document.getElementById('notifList');
+      list.innerHTML = notifications.map(n => `
+        <div onclick="handleNotifClick('${escapeAttr(n.id)}')" class="p-3 hover:bg-white/5 cursor-pointer flex items-start gap-2.5 ${n.read ? 'opacity-65' : 'bg-emerald-500/[0.04]'}">
+          <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${n.type === 'order' ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(n.title)}</span>
+              <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(n.time)}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${escapeHtml(n.body)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleNotifClick(id) {
+      const item = notifications.find(n => n.id === id);
+      if (item) item.read = true;
+      saveToStorage(STORAGE_KEYS.notifications, notifications);
+      renderNotifications();
+      document.getElementById('notifDropdown').classList.add('hidden');
+      toggleChatDrawer(true);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'detailModal') {
+        document.getElementById('detailMediaStage').innerHTML = '';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('createTitle')?.addEventListener('input', syncAZBucketPreview);
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('notifDropdown');
+      const btn = document.getElementById('notifBellBtn');
+      if (!dd.classList.contains('hidden') && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      writePresence(false);
+    });
+    window.addEventListener('beforeunload', () => {
+      writePresence(false);
+    });
+
+    Object.assign(window, {
+      handleGoogleSignIn,
+      handleGoogleSignOut,
+      switchCatalogView,
+      selectAZLetter,
+      resetAZFilter,
+      renderCatalog,
+      handleCardHoverEnter,
+      handleCardHoverLeave,
+      openDetailById,
+      setDetailStageImage,
+      openCheckoutById,
+      openWalletGuideModal,
+      selectPaymentRail,
+      copyWalletAddress,
+      confirmOrder,
+      openCreatorModal,
+      openEditModal,
+      updateCreatorPreview,
+      handleMediaUpload,
+      submitListingForm,
+      deleteListing,
+      toggleSound,
+      playNewMessageSound,
+      playNewOrderSound,
+      toggleNotifications,
+      markAllNotificationsRead,
+      handleNotifClick,
+      toggleChatDrawer,
+      setChatSenderRole,
+      selectChatThread,
+      sendQuickChatPrompt,
+      handleChatSubmit,
+      openModal,
+      closeModal
+    });
+
+    updateSoundUI();
+    renderAZButtons();
+    renderCatalog();
+    renderNotifications();
+    updateChatAuthGate();
+    initFirebaseAndSync();
+  </script>
+</body>
+</html>
