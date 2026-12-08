@@ -379,10 +379,10 @@
             <h2 id="catalogHeading" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">
               Game Accounts Catalog
             </h2>
-            <span id="catalogCountBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">14 Titles</span>
+            <span id="catalogCountBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">15 Titles</span>
           </div>
           <p class="text-xs text-slate-400">
-            Hover any card to play a punchy highlight clip • Flat <strong class="text-emerald-400">$2.99</strong> • <strong class="text-cyan-300">0% Commission</strong> • Instant Game Accounts Delivery.
+            Post unlimited titles under any A–Z letter with zero old posts removed • Flat <strong class="text-emerald-400">$2.99</strong> • <strong class="text-cyan-300">0% Commission</strong>.
           </p>
         </div>
 
@@ -752,7 +752,7 @@
       <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
         <div>
           <h3 id="creatorModalTitle" class="text-sm font-bold text-white">GameVault_PCc Admin Listing Creator</h3>
-          <p class="text-[11px] text-emerald-300">Admin Verified • 3 Image Slots + Optional Highlight Clip • Fixed $2.99</p>
+          <p class="text-[11px] text-emerald-300">Admin Verified • Unlimited A–Z Posts • No Old Posts Removed • Fixed $2.99</p>
         </div>
         <button onclick="closeModal('creatorModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
       </div>
@@ -764,7 +764,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2 space-y-1.5">
             <label class="block text-xs font-bold text-slate-300">Game Title *</label>
-            <input id="createTitle" required type="text" placeholder="e.g. Grand Theft Auto V, Assassin's Creed Mirage, Hades II..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+            <input id="createTitle" required type="text" placeholder="e.g. Grand Theft Auto V, Mafia II PC, Assassin's Creed Mirage..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
           </div>
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-300">Fixed Price</label>
@@ -901,6 +901,7 @@
     const WALLET_ADDRESS = '0x594e3327717efECB8A96E747fC714bCAE4D71Dc5';
     const STORAGE_KEYS = {
       listings: 'gv_pcc_listings_v2',
+      deletedIds: 'gv_pcc_deleted_ids_v2',
       messages: 'gv_pcc_messages_v2',
       notifications: 'gv_pcc_notifs_v2',
       muted: 'gv_pcc_muted_v2'
@@ -1165,7 +1166,8 @@
       }
     ];
 
-    let games = loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES);
+    let deletedListingIds = new Set(loadFromStorage(STORAGE_KEYS.deletedIds, []));
+    let games = mergeGamesLists(loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES), DEFAULT_GAMES);
     let messages = loadFromStorage(STORAGE_KEYS.messages, DEFAULT_MESSAGES);
     let notifications = loadFromStorage(STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS);
     let isMuted = loadFromStorage(STORAGE_KEYS.muted, false);
@@ -1202,6 +1204,29 @@
       } catch (e) {
         console.warn('Storage quota note:', e);
       }
+    }
+
+    function mergeGamesLists(...lists) {
+      const byId = new Map();
+      lists.forEach((arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((item) => {
+          if (!item || !item.id || !item.title) return;
+          if (deletedListingIds.has(item.id)) return;
+          const prev = byId.get(item.id);
+          if (!prev || normalizeCreatedAt(item.createdAt) >= normalizeCreatedAt(prev.createdAt)) {
+            byId.set(item.id, { ...prev, ...item });
+          }
+        });
+      });
+      return Array.from(byId.values()).sort(
+        (a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt)
+      );
+    }
+
+    function getTitleBucketLetter(title) {
+      const ch = String(title || '').trim().charAt(0).toUpperCase();
+      return /^[A-Z]$/.test(ch) ? ch : '#';
     }
 
     function isAdminUser() {
@@ -1437,7 +1462,7 @@
                 }
               });
               if (remoteGames.length > 0) {
-                games = remoteGames.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+                games = mergeGamesLists(remoteGames, games, DEFAULT_GAMES);
                 saveToStorage(STORAGE_KEYS.listings, games);
                 renderAZButtons();
                 renderCatalog();
@@ -1454,7 +1479,7 @@
                   }
                 });
                 if (live.length > 0) {
-                  games = live.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+                  games = mergeGamesLists(live, games, DEFAULT_GAMES);
                   saveToStorage(STORAGE_KEYS.listings, games);
                   renderAZButtons();
                   renderCatalog();
@@ -1753,7 +1778,7 @@
     function renderAZButtons() {
       const container = document.getElementById('azButtons');
       const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
-      const availableLetters = new Set(games.map(g => g.title.trim().charAt(0).toUpperCase()));
+      const availableLetters = new Set(games.map(g => getTitleBucketLetter(g.title)));
 
       container.innerHTML = letters.map(letter => {
         const isActive = activeLetter === letter;
@@ -1789,7 +1814,7 @@
       let list = [...games];
 
       if (activeLetter !== 'ALL') {
-        list = list.filter(g => g.title.trim().toUpperCase().startsWith(activeLetter));
+        list = list.filter(g => getTitleBucketLetter(g.title) === activeLetter);
       }
 
       if (query) {
@@ -1822,6 +1847,7 @@
       grid.innerHTML = list.map(game => {
         const thumb = (game.images && game.images[0]) || '';
         const hasClip = Boolean(game.clipUrl);
+        const bucket = getTitleBucketLetter(game.title);
         return `
           <article
             class="gv-card gv-sheen rounded-2xl overflow-hidden flex flex-col justify-between group"
@@ -1848,7 +1874,7 @@
 
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
                 <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-white/15 text-[10px] font-bold text-cyan-300 uppercase">
-                  ${escapeHtml(game.tag || 'GAME ACCOUNT')}
+                  [${escapeHtml(bucket)}] ${escapeHtml(game.tag || 'GAME ACCOUNT')}
                 </span>
                 <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-emerald-400/40 text-[10px] font-bold text-emerald-300">
                   $2.99
@@ -2261,8 +2287,14 @@
       const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
       const clipUrl = uploadedMediaDraft.clip || document.getElementById('createClipUrl').value.trim();
 
-      const targetId = editingId || ('gv-' + Date.now());
+      const uniqueSuffix = Math.random().toString(36).slice(2, 7);
+      const targetId = editingId || ('gv-' + Date.now() + '-' + uniqueSuffix);
       const existing = editingId ? games.find(g => g.id === editingId) : null;
+
+      if (!editingId) {
+        deletedListingIds.delete(targetId);
+        saveToStorage(STORAGE_KEYS.deletedIds, Array.from(deletedListingIds));
+      }
 
       const gameData = {
         id: targetId,
@@ -2277,9 +2309,9 @@
       };
 
       if (editingId) {
-        games = games.map(g => g.id === editingId ? gameData : g);
+        games = mergeGamesLists(games.map(g => g.id === editingId ? gameData : g));
       } else {
-        games.unshift(gameData);
+        games = mergeGamesLists([gameData, ...games]);
       }
       saveToStorage(STORAGE_KEYS.listings, games);
 
@@ -2291,17 +2323,18 @@
         }
       }
 
+      const bucketLetter = getTitleBucketLetter(title);
       activeLetter = 'ALL';
       renderAZButtons();
       renderCatalog();
       closeModal('creatorModal');
 
       if (!editingId) {
-        addNotification('message', 'New Listing Published', `${gameData.title} listed at $2.99 flat (0% commission).`);
+        addNotification('message', `Added under [${bucketLetter}] • 0 Removed`, `${gameData.title} added to A–Z (${bucketLetter}) at $2.99 flat.`);
         playNewMessageSound();
-        showToast(`Published "${gameData.title}" at $2.99!`);
+        showToast(`Added "${gameData.title}" under [${bucketLetter}] — no old posts removed!`);
       } else {
-        showToast(`Updated "${gameData.title}"!`);
+        showToast(`Updated "${gameData.title}" under [${bucketLetter}]!`);
       }
     }
 
@@ -2310,6 +2343,8 @@
         showToast('Only the verified Admin can delete listings.');
         return;
       }
+      deletedListingIds.add(id);
+      saveToStorage(STORAGE_KEYS.deletedIds, Array.from(deletedListingIds));
       games = games.filter(g => g.id !== id);
       saveToStorage(STORAGE_KEYS.listings, games);
 
