@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVault_PCc — Game Accounts | $2.99 Flat • 0% Commission</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07080b;
+      --bg-surface: #0e1117;
+      --bg-elevated: #141922;
+      --bg-black-chat: #050608;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(0, 229, 163, 0.35);
+      --accent-emerald: #00e5a3;
+      --accent-crimson: #ff3b5c;
+      --accent-cyan: #22d3ee;
+      --accent-gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: #eef2f7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(34, 211, 238, 0.11), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 88% 12%, rgba(255, 59, 92, 0.10), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 15% 60%, rgba(0, 229, 163, 0.06), transparent 70%),
+        var(--bg-void);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .gv-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gv-sheen::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -130%;
+      width: 65%;
+      height: 220%;
+      background: linear-gradient(
+        112deg,
+        transparent 15%,
+        rgba(255, 255, 255, 0.05) 36%,
+        rgba(255, 255, 255, 0.24) 49%,
+        rgba(255, 255, 255, 0.06) 60%,
+        transparent 80%
+      );
+      transform: rotate(12deg);
+      transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .gv-sheen:hover::after {
+      left: 155%;
+    }
+
+    .gv-card {
+      background: linear-gradient(180deg, rgba(20, 25, 34, 0.94) 0%, rgba(11, 14, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gv-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 229, 163, 0.45);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(0, 229, 163, 0.22);
+    }
+
+    @keyframes clipBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    .clip-progress-active {
+      transform-origin: left center;
+      animation: clipBar 5s linear infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232a36;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5a3;
+    }
+
+    .eldorado-black-panel {
+      background: #050608;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92);
+    }
+
+    @keyframes fallbackPan {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.06) translate3d(1%, 0.5%, 0); }
+    }
+
+    .is-hover-fallback-zoom {
+      animation: fallbackPan 4.5s ease-in-out infinite alternate;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="steam-logo" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .128.003.19.007l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+    </symbol>
+  </svg>
+
+  <div class="bg-black/90 border-b border-white/10 text-[11px] sm:text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-slate-300">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          ALL GAME ACCOUNTS FIXED AT $2.99
+        </span>
+        <span class="text-slate-600 hidden sm:inline">•</span>
+        <span class="text-cyan-300 font-medium">0% Buyer Commission — $0.00 Extra Fees</span>
+        <span class="text-slate-600 hidden md:inline">•</span>
+        <span class="hidden md:inline text-amber-300 font-medium">2-Day Hold &amp; Testing Window Protected</span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-400">
+        <span class="hidden sm:inline">Binance • Trust Wallet • Polygon/EVM</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-[#080a0f]/92 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
+
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#171e2b] to-[#0b0e14] border border-emerald-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(0,229,163,0.2)] group-hover:border-emerald-400 transition">
+          <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-bold text-lg sm:text-2xl tracking-wide text-white">GameVault<span class="text-emerald-400">_PCc</span></span>
+          <span class="text-[10px] text-slate-400 tracking-wider uppercase hidden sm:block">Verified Game Accounts • $2.99 Flat</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 bg-black/60 p-1 rounded-xl border border-white/10">
+        <button id="navGameAccounts" onclick="switchCatalogView('accounts')" class="gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer whitespace-nowrap">
+          Game Accounts
+        </button>
+        <button id="navAZGames" onclick="switchCatalogView('az')" class="gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap">
+          A To Z Games
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+
+        <button id="adminCreateBtn" onclick="openCreatorModal()" class="gv-sheen hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold text-xs shadow-lg shadow-emerald-500/20 hover:brightness-110 transition cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span class="hidden sm:inline">+ Sell / Create Listing</span>
+          <span class="sm:hidden">+ Sell</span>
+        </button>
+
+        <div id="authControlWrap" class="flex items-center">
+          <button id="googleSignInBtn" onclick="handleGoogleSignIn()" class="gv-sheen inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.6 0 9.4-3.9 9.4-9.5 0-.6-.1-1.1-.2-1.6H12z"/>
+              <path fill="#34A853" d="M3.3 7.5l3.2 2.3C7.4 7.6 9.5 6 12 6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 8.2 2.2 4.9 4.4 3.3 7.5z"/>
+              <path fill="#FBBC05" d="M12 21.8c2.6 0 4.8-.9 6.4-2.4l-3-2.5c-.8.6-1.9 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.4c1.6 3.3 4.9 5.6 8.8 5.6z"/>
+              <path fill="#4285F4" d="M21.4 12.3c0-.7-.1-1.3-.2-2H12v3.9h5.5c-.3 1.3-1 2.4-2.1 3.1l3 2.5c1.8-1.7 3-4.2 3-7.5z"/>
+            </svg>
+            <span class="hidden md:inline">Sign in with Google</span>
+            <span class="md:hidden">Sign in</span>
+          </button>
+
+          <div id="signedInUserPill" class="hidden items-center gap-1.5 pl-1.5 pr-2 h-9 rounded-lg bg-black/75 border border-white/15 text-xs">
+            <img id="userAvatarImg" src="" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20 hidden" />
+            <div id="userInitialBadge" class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-[10px] flex items-center justify-center">U</div>
+            <div class="hidden lg:flex flex-col leading-none">
+              <span id="userDisplayName" class="text-[11px] font-semibold text-white max-w-[95px] truncate">User</span>
+              <span id="userRoleTag" class="text-[9px] font-bold text-slate-400">CUSTOMER</span>
+            </div>
+            <button onclick="handleGoogleSignOut()" title="Sign out" class="ml-1 px-1.5 py-0.5 rounded bg-white/5 hover:bg-rose-500/20 text-[10px] text-slate-300 hover:text-rose-300 cursor-pointer">
+              Out
+            </button>
+          </div>
+        </div>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Mute / Unmute Alert Sounds" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-emerald-400/50 flex items-center justify-center text-slate-300 hover:text-emerald-300 transition cursor-pointer shrink-0">
+          <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/>
+          </svg>
+        </button>
+
+        <div class="relative shrink-0">
+          <button id="notifBellBtn" onclick="toggleNotifications()" title="Order & Message Notifications" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-amber-400/50 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span id="notifBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">2</span>
+          </button>
+
+          <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 eldorado-black-panel rounded-xl overflow-hidden z-50">
+            <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#090b0f]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-white">Alerts &amp; Order Updates</span>
+              </div>
+              <button onclick="markAllNotificationsRead()" class="text-[11px] text-emerald-400 hover:underline cursor-pointer">Mark all read</button>
+            </div>
+            <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-white/5"></div>
+            <div class="p-2.5 bg-[#090b0f] border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-400">Test alert tones:</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="playNewMessageSound()" class="px-2 py-1 rounded bg-white/5 hover:bg-emerald-500/20 text-emerald-300 border border-white/10 cursor-pointer">Msg Tone</button>
+                <button onclick="playNewOrderSound()" class="px-2 py-1 rounded bg-white/5 hover:bg-amber-500/20 text-amber-300 border border-white/10 cursor-pointer">Order Tone</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleChatDrawer(true)" class="gv-sheen relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-[#050608] border border-white/15 hover:border-emerald-400/60 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="hidden sm:inline">Messages</span>
+          <span id="msgUnreadBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 pt-6 pb-24 space-y-10">
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-white/10 bg-[#0b0e14] min-h-[340px] sm:min-h-[390px] flex flex-col justify-end group">
+        <img id="heroBannerImg" src="https://images.pexels.com/photos/31971487/pexels-photo-31971487.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Featured Game Account" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#07080b] via-[#07080b]/70 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#07080b]/95 via-[#07080b]/55 to-transparent"></div>
+
+        <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-rose-500/90 text-white text-[11px] font-bold uppercase tracking-wider shadow">Featured Drop</span>
+            <span class="px-2.5 py-1 rounded-md bg-black/75 border border-white/15 text-cyan-300 text-[11px] font-semibold backdrop-blur">
+              Hover Any Card For Action Clip
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-black/75 border border-emerald-400/40 px-2.5 py-1 rounded-md backdrop-blur">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="text-[11px] font-bold text-emerald-300">GameVault_PCc Verified</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 p-6 sm:p-8 max-w-2xl space-y-3">
+          <div id="heroTags" class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <span class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">ACTION RPG</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">0% COMMISSION</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">2-DAY TEST HOLD</span>
+          </div>
+          <h1 id="heroTitle" class="font-display text-3xl sm:text-5xl font-bold text-white leading-none uppercase">
+            Elden Ring: Shadow of the Erdtree
+          </h1>
+          <p id="heroDesc" class="text-sm text-slate-300 line-clamp-2">
+            Full Game Accounts access with instant credentials, zero buyer fees, and a 48-hour testing guarantee. Hover any release card below to preview peak combat highlights.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button id="heroBuyBtn" onclick="openCheckoutById('elden-ring')" class="gv-sheen px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition cursor-pointer">
+              <span>Instant Buy — $2.99</span>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-black/15">0% Fee</span>
+            </button>
+            <button id="heroInspectBtn" onclick="openDetailById('elden-ring')" class="gv-sheen px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition cursor-pointer">
+              Screenshots &amp; Specs
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 rounded-2xl bg-[#0b0e14] border border-white/10 p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-white">GameVault_PCc Buyer Shield</h2>
+                <p class="text-[11px] text-emerald-400 font-semibold">4.98 ★ (3,420 Verified Orders)</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">ONLINE</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-black/50 border border-amber-400/25">
+              <div class="flex items-center gap-2 text-amber-300 font-bold mb-1">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                2-Day Hold &amp; Testing Window
+              </div>
+              <p class="text-slate-300 leading-relaxed text-[11px]">
+                Every purchase includes a <strong class="text-white">2-day (48h) testing window</strong>. Test the game on your PC — if you don't want it, need help, or want to swap games, message us directly in <button onclick="toggleChatDrawer(true)" class="text-emerald-400 underline cursor-pointer">Live Chat</button>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-black/45 border border-white/10">
+                <div class="text-[10px] uppercase text-slate-400">Flat Price</div>
+                <div class="text-base font-extrabold text-emerald-400">$2.99</div>
+                <div class="text-[10px] text-slate-400">All Game Accounts</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-white/10">
+                <div class="text-[10px] uppercase text-slate-400">Buyer Fee</div>
+                <div class="text-base font-extrabold text-cyan-300">0% ($0.00)</div>
+                <div class="text-[10px] text-slate-400">Zero Commission</div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase text-slate-400">Accepted Crypto Rails</div>
+                <div class="text-xs font-semibold text-white">Binance • Trust Wallet • Polygon / EVM</div>
+              </div>
+              <button onclick="openWalletGuideModal()" class="gv-sheen px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-emerald-300 border border-white/10 shrink-0 cursor-pointer">
+                Wallet / QR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="toggleChatDrawer(true)" class="gv-sheen w-full py-2.5 rounded-xl bg-[#050608] hover:bg-black border border-white/15 hover:border-emerald-400/50 text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Message GameVault_PCc Live</span>
+        </button>
+      </aside>
+    </section>
+
+    <section id="catalogSection" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0d1017] border border-white/10 rounded-2xl p-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h2 id="catalogHeading" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">
+              Game Accounts Catalog
+            </h2>
+            <span id="catalogCountBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">14 Titles</span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Hover any card to play a punchy highlight clip • Flat <strong class="text-emerald-400">$2.99</strong> • <strong class="text-cyan-300">0% Commission</strong> • Instant Game Accounts Delivery.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Search Game Accounts..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/70 border border-white/10 focus:border-emerald-400/60 focus:outline-none text-xs text-white placeholder-slate-500" />
+          </div>
+          <select id="sortSelect" onchange="renderCatalog()" class="px-3 py-2 rounded-xl bg-black/70 border border-white/10 focus:border-emerald-400/60 focus:outline-none text-xs text-slate-200 cursor-pointer">
+            <option value="featured">Sort: Featured</option>
+            <option value="az">Sort: A → Z</option>
+            <option value="za">Sort: Z → A</option>
+            <option value="newest">Sort: Newest Added</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="azBarContainer" class="bg-[#0a0c12] border border-white/10 rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between text-[11px] px-1">
+          <span class="font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            A To Z Games Index
+          </span>
+          <button onclick="resetAZFilter()" class="text-emerald-400 hover:underline cursor-pointer">Show All (A–Z)</button>
+        </div>
+        <div id="azButtons" class="flex flex-wrap gap-1"></div>
+      </div>
+
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <div id="emptyCatalog" class="hidden text-center py-16 bg-[#0b0e14] border border-white/10 rounded-2xl">
+        <p class="text-slate-300 font-semibold text-base">No Game Accounts matched your A–Z or search filter.</p>
+        <p class="text-xs text-slate-500 mt-1">Try another letter or reset the filter.</p>
+        <button onclick="resetAZFilter()" class="gv-sheen mt-4 px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs cursor-pointer">Reset A–Z Filter</button>
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white uppercase">Verified Buyer Reviews</h2>
+          <p class="text-xs text-slate-400">Real feedback from PC gamers using the 2-Day Testing Window &amp; zero-fee crypto checkout</p>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs">
+          <span class="text-amber-400 font-bold">★★★★★</span>
+          <span class="text-white font-bold">99.6% Positive</span>
+          <span class="text-slate-400">• 3,420+ Verified Deliveries</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center">K</div>
+              <div>
+                <div class="text-xs font-bold text-white">KieranV_99</div>
+                <div class="text-[10px] text-slate-500">Polygon USDC • $2.99 Total</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Grabbed Elden Ring for $2.99 flat with literally zero extra commission. Credentials hit Live Chat in under 2 minutes and ran smooth during the 2-day test window."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified GameVault_PCc Order</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center">M</div>
+              <div>
+                <div class="text-xs font-bold text-white">Mira_FPS</div>
+                <div class="text-[10px] text-slate-500">Binance Pay • $2.99 Total</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "My laptop struggled with Cyberpunk 2077 on day 1, messaged GameVault_PCc in the black chat drawer and swapped to DOOM Eternal in 3 minutes under the 2-day hold rule. Top tier."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified Swap via 2-Day Hold</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-rose-500/20 text-rose-300 font-bold text-xs flex items-center justify-center">D</div>
+              <div>
+                <div class="text-xs font-bold text-white">DariusPC</div>
+                <div class="text-[10px] text-slate-500">Trust Wallet EVM • $2.99 Total</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Love the hover highlight clips so you can immediately see gameplay before buying. Clean A–Z list, instant copy wallet, no hidden 1% fee tricks."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified GameVault_PCc Order</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#050608] py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="font-display text-xl font-bold text-white">GameVault<span class="text-emerald-400">_PCc</span></span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">VERIFIED GAME ACCOUNTS</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-xl">
+          Fixed $2.99 Game Accounts • 0% Buyer Commission • 2-Day Hold &amp; Testing Window • Binance, Trust Wallet &amp; Polygon/EVM.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <button onclick="openWalletGuideModal()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer">Crypto Payment Guide</button>
+        <button onclick="toggleChatDrawer(true)" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 cursor-pointer">Live Chat Support</button>
+      </div>
+    </div>
+  </footer>
+
+  <button id="floatingChatBtn" onclick="toggleChatDrawer(true)" class="gv-sheen fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#050608] border border-emerald-400/50 text-white shadow-[0_12px_35px_rgba(0,0,0,0.85)] hover:border-emerald-400 transition cursor-pointer">
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+    </span>
+    <span class="text-xs font-bold">Live Chat • GameVault_PCc</span>
+  </button>
+
+  <div id="chatDrawerBackdrop" onclick="toggleChatDrawer(false)" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50"></div>
+  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[680px] eldorado-black-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/10 bg-[#080a0e] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-black border border-emerald-400/40 flex items-center justify-center">
+          <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold text-white">GameVault_PCc</span>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">
+              VERIFIED SELLER
+            </span>
+          </div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            2-Day Hold Support • Avg Reply &lt; 2m
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleChatDrawer(false)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+
+    <div class="px-4 py-2 bg-[#0a0d12] border-b border-white/10 text-[11px] flex items-center justify-between gap-2">
+      <span class="text-amber-300 font-medium">2-Day Hold Rule: Need help, swap, or refund? Ask here.</span>
+      <button onclick="sendQuickChatPrompt('I want to use my 2-Day Hold window to swap or get help with my game.')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-emerald-300 border border-white/10 shrink-0 cursor-pointer">2-Day Help</button>
+    </div>
+
+    <div id="chatSignInGate" class="hidden flex-1 flex-col items-center justify-center p-6 text-center space-y-3 bg-[#050608]">
+      <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-base">
+        GV
+      </div>
+      <div class="space-y-1 max-w-xs">
+        <h3 class="text-sm font-bold text-white">Sign in to start Live Chat</h3>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          New buyers must sign in with Google first so your separate chat thread, avatar, and online status stay linked to your account.
+        </p>
+      </div>
+      <button type="button" onclick="handleGoogleSignIn()" class="gv-sheen px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+        Sign in with Google
+      </button>
+    </div>
+
+    <div id="chatTwoPanelBody" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-12 bg-[#050608]">
+      <div id="chatThreadSidebar" class="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-white/10 bg-[#07090d] flex flex-col max-h-48 sm:max-h-none">
+        <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <span>Chats &amp; Buyers</span>
+          <span id="threadCountLabel" class="text-emerald-400">1</span>
+        </div>
+        <div id="chatThreadList" class="flex-1 overflow-y-auto divide-y divide-white/5"></div>
+      </div>
+
+      <div class="sm:col-span-7 flex flex-col min-h-0 bg-[#050608]">
+        <div id="activeThreadHeader" class="px-3.5 py-2.5 border-b border-white/10 bg-[#080a0f] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative shrink-0">
+              <div id="activeThreadAvatar" class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold text-xs flex items-center justify-center">G</div>
+              <span id="activeThreadStatusDot" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#080a0f]"></span>
+            </div>
+            <div class="min-w-0">
+              <div id="activeThreadTitle" class="text-xs font-bold text-white truncate">GameVault_PCc</div>
+              <div id="activeThreadPresenceText" class="text-[10px] text-emerald-400 font-medium truncate">Online</div>
+            </div>
+          </div>
+          <span id="activeThreadBadge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300 shrink-0">Thread</span>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#050608]"></div>
+      </div>
+    </div>
+
+    <div id="chatQuickPrompts" class="px-4 py-2 bg-[#080a0e] border-t border-white/10 flex gap-1.5 overflow-x-auto">
+      <button onclick="sendQuickChatPrompt('How do I pay $2.99 with Binance or Polygon?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">Payment help?</button>
+      <button onclick="sendQuickChatPrompt('Can I test a game for 2 days?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">2-Day Hold?</button>
+      <button onclick="sendQuickChatPrompt('Do you charge any 1% buyer commission?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">0% Commission?</button>
+    </div>
+
+    <form id="chatComposerForm" onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
+      <div id="chatSenderSwitchRow" class="hidden items-center justify-between text-[11px] text-slate-400 px-1">
+        <span>Sending as:</span>
+        <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/10">
+          <button type="button" id="roleBuyerBtn" onclick="setChatSenderRole('buyer')" class="px-2 py-0.5 rounded bg-white/15 text-white font-semibold cursor-pointer">Buyer</button>
+          <button type="button" id="roleSellerBtn" onclick="setChatSenderRole('seller')" class="px-2 py-0.5 rounded text-slate-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer">
+            <svg class="w-2.5 h-2.5 text-sky-400"><use href="#steam-logo"/></svg>
+            GameVault_PCc
+          </button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="chatInput" type="text" placeholder="Message GameVault_PCc live..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white placeholder-slate-500" />
+        <button type="submit" class="gv-sheen px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs cursor-pointer">Send</button>
+      </div>
+    </form>
+  </aside>
+
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-3xl rounded-2xl bg-[#0b0e14] border border-white/15 overflow-hidden shadow-2xl my-auto">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-[#080a0f]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <h3 id="detailTitle" class="font-display text-xl font-bold text-white uppercase"></h3>
+        </div>
+        <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div id="detailMediaStage" class="relative aspect-video rounded-xl overflow-hidden bg-black border border-white/10"></div>
+        <div id="detailThumbs" class="grid grid-cols-4 gap-2.5"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="md:col-span-2 space-y-2">
+            <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
+            <p id="detailDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-black/60 border border-white/10 space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">Fixed Price</span>
+              <span class="text-2xl font-extrabold text-emerald-400">$2.99</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-cyan-300 border-t border-white/10 pt-2">
+              <span>Buyer Commission</span>
+              <span class="font-bold">0% ($0.00)</span>
+            </div>
+            <div class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/20 p-2 rounded-lg">
+              2-Day Hold &amp; Testing Window included.
+            </div>
+            <button id="detailBuyBtn" class="gv-sheen w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+              Buy Now — $2.99 Flat
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-emerald-400/30 overflow-hidden shadow-2xl my-auto">
+      <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-white">GameVault_PCc Instant Crypto Checkout</h3>
+          <p class="text-[11px] text-emerald-400">Fixed $2.99 • 0% Buyer Commission • 2-Day Hold Protected</p>
+        </div>
+        <button onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+        <div class="p-3.5 rounded-xl bg-black/60 border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img id="checkoutThumb" src="" alt="" class="w-16 h-11 rounded-lg object-cover border border-white/10" />
+            <div>
+              <div id="checkoutGameTitle" class="text-sm font-bold text-white"></div>
+              <div class="text-[11px] text-slate-400">Game Account • 0% Commission • $0.00 Fee</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xl font-extrabold text-emerald-400">$2.99</div>
+            <div class="text-[10px] text-cyan-300 font-semibold">TOTAL DUE</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-2">1. Select Payment Rail</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectPaymentRail('binance')" id="rail-binance" class="rail-btn p-2.5 rounded-xl border border-emerald-400 bg-emerald-500/15 text-left cursor-pointer">
+              <div class="text-xs font-bold text-white">Binance</div>
+              <div class="text-[10px] text-slate-300">BEP20 / Polygon</div>
+            </button>
+            <button type="button" onclick="selectPaymentRail('trust')" id="rail-trust" class="rail-btn p-2.5 rounded-xl border border-white/10 bg-black/50 text-left cursor-pointer">
+              <div class="text-xs font-bold text-white">Trust Wallet</div>
+              <div class="text-[10px] text-slate-400">EVM / Multi-Chain</div>
+            </button>
+            <button type="button" onclick="selectPaymentRail('polygon')" id="rail-polygon" class="rail-btn p-2.5 rounded-xl border border-white/10 bg-black/50 text-left cursor-pointer">
+              <div class="text-xs font-bold text-white">Polygon / EVM</div>
+              <div class="text-[10px] text-slate-400">USDC / USDT / POL</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#050608] border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-4 flex flex-col items-center justify-center bg-white p-2.5 rounded-xl">
+            <div id="walletQrContainer" class="w-32 h-32"></div>
+            <span class="text-[10px] font-bold text-black mt-1 tracking-tight">SCAN EVM / POLYGON</span>
+          </div>
+          <div class="sm:col-span-8 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Official GameVault_PCc Address</span>
+              <span id="railBadge" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">Binance / Polygon / EVM</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-black border border-white/15 font-mono-code text-[11px] text-emerald-300 break-all select-all">
+              0x594e3327717efECB8A96E747fC714bCAE4D71Dc5
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="copyWalletAddress()" class="gv-sheen px-3.5 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span id="copyWalletLabel">Copy Address</span>
+              </button>
+              <span class="text-[11px] text-slate-400">Send exact <strong class="text-white">$2.99</strong> (USDT / USDC / POL / BNB)</span>
+            </div>
+            <p id="railGuideText" class="text-[11px] text-slate-400 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs space-y-1">
+          <div class="font-bold text-amber-300 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            2-Day Hold &amp; Testing Window Guarantee
+          </div>
+          <p class="text-[11px] text-slate-200 leading-relaxed">
+            Test the full PC game for <strong>2 full days (48 hours)</strong>. If you don't want it, need setup support, or want a game change, message us anytime in <strong>Live Chat</strong> and we'll take care of you immediately.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-300">2. Optional TX Hash or Telegram/Discord Handle (for instant delivery ticket)</label>
+          <input id="checkoutTxInput" type="text" placeholder="e.g. 0xabc123... or @YourTag (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button type="button" onclick="confirmOrder()" class="gv-sheen flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-black font-extrabold text-sm shadow-lg shadow-emerald-500/20 cursor-pointer">
+            Confirm $2.99 Payment &amp; Place Order
+          </button>
+          <button type="button" onclick="closeModal('checkoutModal'); toggleChatDrawer(true);" class="px-4 py-3 rounded-xl bg-black border border-white/15 text-slate-200 text-xs font-semibold hover:border-emerald-400/50 cursor-pointer">
+            Ask in Live Chat
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="creatorModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-emerald-400/35 overflow-hidden shadow-2xl my-auto">
+      <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
+        <div>
+          <h3 id="creatorModalTitle" class="text-sm font-bold text-white">GameVault_PCc Admin Listing Creator</h3>
+          <p class="text-[11px] text-emerald-300">Admin Verified • 3 Image Slots + Optional Highlight Clip • Fixed $2.99</p>
+        </div>
+        <button onclick="closeModal('creatorModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="submitListingForm(event)" class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+        <input id="editingGameId" type="hidden" value="" />
+        <div id="creatorErrorBox" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 font-semibold"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2 space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">Game Title *</label>
+            <input id="createTitle" required type="text" placeholder="e.g. Grand Theft Auto V, Assassin's Creed Mirage, Hades II..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">Fixed Price</label>
+            <div class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/35 text-xs font-extrabold text-emerald-300 flex items-center justify-between">
+              <span>$2.99</span>
+              <span class="text-[10px] text-cyan-300">0% Fee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">Genre / Tag</label>
+            <input id="createTag" type="text" value="ACTION PC" placeholder="e.g. OPEN WORLD, RPG, CO-OP" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">Highlight Clip (Optional Video URL or File)</label>
+            <div class="flex gap-1.5">
+              <input id="createClipUrl" type="url" placeholder="https://...mp4 (optional)" class="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+              <label class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-cyan-300 cursor-pointer shrink-0">
+                Upload
+                <input type="file" accept="video/*" class="hidden" onchange="handleMediaUpload(this, 'clip')" />
+              </label>
+            </div>
+            <span id="clipUploadStatus" class="text-[10px] text-slate-500 block">If empty, hover smoothly animates your images.</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-300">Description *</label>
+          <textarea id="createDesc" required rows="2" placeholder="Describe Game Account features, DLC included, offline/online modes, and 2-Day Hold support..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-300">3 Image Slots (1 Thumbnail + 2 Screenshots via Upload or URL) *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-bold text-emerald-300">
+                <span>1. Thumbnail *</span>
+                <label class="text-cyan-300 hover:underline cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleMediaUpload(this, 'img1')" /></label>
+              </div>
+              <input id="createImg1" type="url" oninput="updateCreatorPreview(1, this.value)" placeholder="Image URL or upload" class="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-[11px] text-white" />
+              <img id="previewImg1" src="https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280" class="w-full h-20 object-cover rounded-lg border border-white/10" alt="Thumbnail preview" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
+                <span>2. Screenshot 1</span>
+                <label class="text-cyan-300 hover:underline cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleMediaUpload(this, 'img2')" /></label>
+              </div>
+              <input id="createImg2" type="url" oninput="updateCreatorPreview(2, this.value)" placeholder="Image URL or upload" class="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-[11px] text-white" />
+              <img id="previewImg2" src="https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280" class="w-full h-20 object-cover rounded-lg border border-white/10" alt="Screenshot 1 preview" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
+                <span>3. Screenshot 2</span>
+                <label class="text-cyan-300 hover:underline cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleMediaUpload(this, 'img3')" /></label>
+              </div>
+              <input id="createImg3" type="url" oninput="updateCreatorPreview(3, this.value)" placeholder="Image URL or upload" class="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-[11px] text-white" />
+              <img id="previewImg3" src="https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280" class="w-full h-20 object-cover rounded-lg border border-white/10" alt="Screenshot 2 preview" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('creatorModal')" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button id="creatorSubmitBtn" type="submit" class="gv-sheen px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+            Publish Listing ($2.99 Flat)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[#050608] border border-emerald-400/50 text-xs font-bold text-white shadow-2xl flex items-center gap-2 max-w-[92vw]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="truncate"></span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      getDocs,
+      onSnapshot,
+      query,
+      limit
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const ADMIN_EMAIL = "gameceo53@gmail.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAddvsWehBhMqyu0vKm_X6F8u39YzmG-Iw",
+      authDomain: "gamevault-pcc.firebaseapp.com",
+      projectId: "gamevault-pcc",
+      storageBucket: "gamevault-pcc.firebasestorage.app",
+      messagingSenderId: "1057199099327",
+      appId: "1:1057199099327:web:6c24db233c8a64471e650a",
+      measurementId: "G-2E5JKD9K8C"
+    };
+
+    function hasValidFirebaseConfig(cfg) {
+      if (!cfg) return false;
+      const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'];
+      return requiredKeys.every((key) => {
+        const val = String(cfg[key] || '').trim();
+        return Boolean(val) && !val.includes('YOUR_');
+      });
+    }
+
+    const isFirebaseConfigured = hasValidFirebaseConfig(firebaseConfig);
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let firestoreActive = false;
+    let firebaseInitFailed = false;
+    let currentUser = null;
+
+    const WALLET_ADDRESS = '0x594e3327717efECB8A96E747fC714bCAE4D71Dc5';
+    const STORAGE_KEYS = {
+      listings: 'gv_pcc_listings_v2',
+      messages: 'gv_pcc_messages_v2',
+      notifications: 'gv_pcc_notifs_v2',
+      muted: 'gv_pcc_muted_v2'
+    };
+
+    const DEFAULT_GAMES = [
+      {
+        id: 'armored-core-6',
+        title: 'Armored Core VI: Fires of Rubicon',
+        tag: 'MECH ACTION',
+        description: 'High-speed custom mech combat Game Account. Full campaign + arena battles unlocked, zero commission, protected by our 2-Day Hold testing window.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/38854326/16516429_3840_2160_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/30820142/pexels-photo-30820142.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/7661484/pexels-photo-7661484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/8108281/pexels-photo-8108281.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1001
+      },
+      {
+        id: 'assassins-creed-mirage',
+        title: "Assassin's Creed Mirage: Deluxe",
+        tag: 'STEALTH ACTION',
+        description: "Full Ubisoft PC Game Account access featuring Baghdad stealth parkour and Deluxe gear pack. $2.99 flat with 0% commission & 2-Day Hold.",
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1002
+      },
+      {
+        id: 'baldurs-gate-3',
+        title: "Baldur's Gate 3: Digital Deluxe",
+        tag: 'CRPG • CO-OP',
+        description: 'Award-winning tactical RPG Game Account. Play solo or co-op campaigns with instant login delivery and 48-hour testing guarantee.',
+        price: 2.99,
+        clipStart: 2.0,
+        clipUrl: 'https://videos.pexels.com/video-files/36139323/15325949_3840_2160_25fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1003
+      },
+      {
+        id: 'black-myth-wukong',
+        title: 'Black Myth: Wukong',
+        tag: 'ACTION RPG',
+        description: 'Mythological boss-rush action RPG Game Account. Ultra-crisp visuals, full offline & cloud save support, flat $2.99 with 0% buyer fee.',
+        price: 2.99,
+        clipStart: 1.0,
+        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/28971585/pexels-photo-28971585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29373181/pexels-photo-29373181.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/31971483/pexels-photo-31971483.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1004
+      },
+      {
+        id: 'cyberpunk-2077',
+        title: 'Cyberpunk 2077: Phantom Liberty',
+        tag: 'OPEN WORLD SCI-FI',
+        description: 'CD PROJEKT RED Night City edition + Phantom Liberty expansion. Full PC Game Account ready for ray-tracing & overdrive benchmarks.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/30756137/13156791_1920_1080_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/8108229/pexels-photo-8108229.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/27944996/pexels-photo-27944996.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1005
+      },
+      {
+        id: 'doom-eternal',
+        title: 'DOOM Eternal: Year One Edition',
+        tag: 'ARENA FPS',
+        description: 'Relentless demon-slaying FPS + Ancient Gods DLC. Runs at 144+ FPS on mid-range rigs. Backed by our 2-Day Testing Hold.',
+        price: 2.99,
+        clipStart: 2.0,
+        clipUrl: 'https://videos.pexels.com/video-files/35164032/14895482_3840_2160_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1006
+      },
+      {
+        id: 'elden-ring',
+        title: 'Elden Ring: Shadow of the Erdtree',
+        tag: 'SOULSLIKE RPG',
+        description: 'FromSoftware masterpiece including Shadow of the Erdtree expansion. Instant Game Account credentials, $2.99 flat, zero buyer commission.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/33495782/14247508_3840_2160_24fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/31971487/pexels-photo-31971487.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/37100575/pexels-photo-37100575.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/30097109/pexels-photo-30097109.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1007
+      },
+      {
+        id: 'forza-horizon-5',
+        title: 'Forza Horizon 5: Premium',
+        tag: 'RACING SIM',
+        description: 'PC racing festival Game Account with Hot Wheels & Rally Adventure expansions. Instant delivery + 2-Day test guarantee.',
+        price: 2.99,
+        clipStart: 2.0,
+        clipUrl: 'https://videos.pexels.com/video-files/6498975/6498975-uhd_3840_2160_25fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/6498715/pexels-photo-6498715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/30820142/pexels-photo-30820142.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/9072336/pexels-photo-9072336.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1008
+      },
+      {
+        id: 'god-of-war-ragnarok',
+        title: 'God of War Ragnarök: PC Edition',
+        tag: 'ACTION ADVENTURE',
+        description: 'Norse saga PC Game Account with unlocked framerates & DLSS/FSR3. Zero buyer fees, flat $2.99.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/7849771/7849771-uhd_4096_2160_25fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/29223328/pexels-photo-29223328.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/18585433/pexels-photo-18585433.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1009
+      },
+      {
+        id: 'gta-v-enhanced',
+        title: 'Grand Theft Auto V: Premium Edition',
+        tag: 'OPEN WORLD ACTION',
+        description: 'Full Rockstar PC Game Account access with Story Mode + Criminal Enterprise Starter Pack. $2.99 flat, 0% buyer fee, 2-Day Hold included.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/30756137/13156791_1920_1080_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/8108229/pexels-photo-8108229.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/6498715/pexels-photo-6498715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1010
+      },
+      {
+        id: 'helldivers-2',
+        title: 'Helldivers 2: Super Citizen',
+        tag: 'CO-OP SHOOTER',
+        description: 'Squad-based galactic warfare Game Account. Instant delivery, full 2-day testing window, and 24/7 Live Chat assistance.',
+        price: 2.99,
+        clipStart: 2.0,
+        clipUrl: 'https://videos.pexels.com/video-files/38854326/16516429_3840_2160_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/7661484/pexels-photo-7661484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/20434854/pexels-photo-20434854.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/8108281/pexels-photo-8108281.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1011
+      },
+      {
+        id: 'monster-hunter-wilds',
+        title: 'Monster Hunter Wilds: Deluxe',
+        tag: 'CO-OP HUNTING',
+        description: 'Next-gen monster hunting Game Account. Smooth weapon highlight action, $2.99 fixed with 0% commission.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/36139323/15325949_3840_2160_25fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/6369604/pexels-photo-6369604.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/33272313/pexels-photo-33272313.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/31881676/pexels-photo-31881676.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1012
+      },
+      {
+        id: 'red-dead-redemption-2',
+        title: 'Red Dead Redemption 2: Ultimate',
+        tag: 'OPEN WORLD WESTERN',
+        description: 'Full Rockstar PC Game Account access with Ultimate Edition bonuses, 4K textures, and 2-Day Hold testing protection.',
+        price: 2.99,
+        clipStart: 1.0,
+        clipUrl: 'https://videos.pexels.com/video-files/7849771/7849771-uhd_4096_2160_25fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/18585433/pexels-photo-18585433.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/30097109/pexels-photo-30097109.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29223328/pexels-photo-29223328.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1013
+      },
+      {
+        id: 'resident-evil-4',
+        title: 'Resident Evil 4 Remake: Separate Ways',
+        tag: 'SURVIVAL HORROR',
+        description: 'Survival horror classic rebuilt in RE Engine + Separate Ways DLC. Test for 2 full days under our Buyer Hold Shield.',
+        price: 2.99,
+        clipStart: 1.0,
+        clipUrl: 'https://videos.pexels.com/video-files/35164032/14895482_3840_2160_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/37100575/pexels-photo-37100575.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29247846/pexels-photo-29247846.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1014
+      },
+      {
+        id: 'sekiro-shadows',
+        title: 'Sekiro: Shadows Die Twice GOTY',
+        tag: 'SAMURAI ACTION',
+        description: 'Precision shinobi sword combat Game Account. Flat $2.99, 0% extra fees, instant delivery.',
+        price: 2.99,
+        clipStart: 1.5,
+        clipUrl: 'https://videos.pexels.com/video-files/7914777/7914777-hd_1920_1080_30fps.mp4',
+        images: [
+          'https://images.pexels.com/photos/31971483/pexels-photo-31971483.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/29373181/pexels-photo-29373181.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          'https://images.pexels.com/photos/28971585/pexels-photo-28971585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+        ],
+        createdAt: 1015
+      }
+    ];
+
+    const DEFAULT_MESSAGES = [
+      {
+        id: 'welcome-1',
+        sender: 'seller',
+        threadId: 'storefront-help',
+        senderName: 'GameVault_PCc',
+        text: 'Welcome to GameVault_PCc Live Chat! Ask us about price, payment, 0% commission, or the 2-Day Hold.',
+        time: 'Just now',
+        createdAt: 0
+      }
+    ];
+
+    const DEFAULT_NOTIFICATIONS = [
+      {
+        id: 'n1',
+        type: 'message',
+        title: 'New Message from GameVault_PCc',
+        body: 'Welcome to Live Chat — ask about price, payment, 0% commission, or 2-Day Hold.',
+        time: '2m ago',
+        read: false
+      },
+      {
+        id: 'n2',
+        type: 'order',
+        title: 'Storefront Ready • 0% Commission',
+        body: 'Binance, Trust Wallet & Polygon/EVM rails online for instant $2.99 checkout.',
+        time: '5m ago',
+        read: false
+      }
+    ];
+
+    let games = loadFromStorage(STORAGE_KEYS.listings, DEFAULT_GAMES);
+    let messages = loadFromStorage(STORAGE_KEYS.messages, DEFAULT_MESSAGES);
+    let notifications = loadFromStorage(STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS);
+    let isMuted = loadFromStorage(STORAGE_KEYS.muted, false);
+    let activeLetter = 'ALL';
+    let currentCatalogView = 'accounts';
+    let currentCheckoutGame = null;
+    let selectedRail = 'binance';
+    let chatSenderRole = 'buyer';
+    let uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+
+    let chatFirestoreActive = false;
+    let chatUnsubscribe = null;
+    let presenceUnsubscribe = null;
+    let presenceHeartbeatTimer = null;
+    let chatReady = false;
+    let knownChatIds = new Set((messages || []).map(m => m.id));
+    let pendingLocalChatIds = new Set();
+    let presenceMap = {};
+    let selectedThreadId = null;
+    let threadUnreadCounts = {};
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveToStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.warn('Storage quota note:', e);
+      }
+    }
+
+    function isAdminUser() {
+      if (!currentUser || !currentUser.email) return false;
+      return currentUser.email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+    }
+
+    function getUserLabel(user) {
+      if (!user) return 'Buyer';
+      return user.displayName || (user.email ? user.email.split('@')[0] : 'Buyer');
+    }
+
+    function getInitialLetter(label) {
+      const ch = String(label || 'B').trim().charAt(0).toUpperCase();
+      return ch || 'B';
+    }
+
+    function isPresenceOnline(uid) {
+      if (!uid) return false;
+      const p = presenceMap[uid];
+      if (!p || p.online === false) return false;
+      const seenMs = normalizeCreatedAt(p.lastSeen);
+      if (!seenMs) return Boolean(p.online);
+      return (Date.now() - seenMs) <= 45000;
+    }
+
+    function formatPresenceText(uid) {
+      if (isPresenceOnline(uid)) return 'Online';
+      const p = presenceMap[uid];
+      const seenMs = normalizeCreatedAt(p?.lastSeen);
+      if (!seenMs) return 'Offline';
+      const mins = Math.max(1, Math.floor((Date.now() - seenMs) / 60000));
+      if (mins < 60) return `Offline • ${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      return `Offline • ${hrs}h ago`;
+    }
+
+    async function writePresence(online) {
+      if (!db || !currentUser || !currentUser.uid) return;
+      try {
+        await setDoc(doc(db, 'chat_presence', currentUser.uid), {
+          uid: currentUser.uid,
+          name: getUserLabel(currentUser),
+          email: currentUser.email || '',
+          photoURL: currentUser.photoURL || '',
+          role: isAdminUser() ? 'admin' : 'buyer',
+          online: Boolean(online),
+          lastSeen: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Presence update note:', err);
+      }
+    }
+
+    function startPresenceHeartbeat() {
+      stopPresenceHeartbeat();
+      if (!currentUser || !currentUser.uid || !db) return;
+      writePresence(true);
+      presenceHeartbeatTimer = setInterval(() => {
+        if (!document.hidden && currentUser) {
+          writePresence(true);
+        }
+      }, 15000);
+    }
+
+    function stopPresenceHeartbeat() {
+      if (presenceHeartbeatTimer) {
+        clearInterval(presenceHeartbeatTimer);
+        presenceHeartbeatTimer = null;
+      }
+    }
+
+    function updateAuthUI() {
+      const signInBtn = document.getElementById('googleSignInBtn');
+      const userPill = document.getElementById('signedInUserPill');
+      const adminCreateBtn = document.getElementById('adminCreateBtn');
+      const chatSenderSwitchRow = document.getElementById('chatSenderSwitchRow');
+      const avatarImg = document.getElementById('userAvatarImg');
+      const initialBadge = document.getElementById('userInitialBadge');
+      const displayName = document.getElementById('userDisplayName');
+      const roleTag = document.getElementById('userRoleTag');
+
+      const admin = isAdminUser();
+
+      if (currentUser) {
+        signInBtn.classList.add('hidden');
+        userPill.classList.remove('hidden');
+        userPill.classList.add('inline-flex');
+
+        displayName.textContent = currentUser.displayName || currentUser.email || 'Google User';
+        if (currentUser.photoURL) {
+          avatarImg.src = currentUser.photoURL;
+          avatarImg.classList.remove('hidden');
+          initialBadge.classList.add('hidden');
+        } else {
+          avatarImg.classList.add('hidden');
+          initialBadge.classList.remove('hidden');
+          initialBadge.textContent = (currentUser.email || 'U').charAt(0).toUpperCase();
+        }
+
+        if (admin) {
+          roleTag.textContent = 'ADMIN';
+          roleTag.className = 'text-[9px] font-extrabold text-emerald-400';
+          adminCreateBtn.classList.remove('hidden');
+          adminCreateBtn.classList.add('inline-flex');
+          chatSenderSwitchRow.classList.remove('hidden');
+          chatSenderSwitchRow.classList.add('flex');
+          setChatSenderRole('seller');
+        } else {
+          roleTag.textContent = 'CUSTOMER';
+          roleTag.className = 'text-[9px] font-bold text-slate-400';
+          adminCreateBtn.classList.add('hidden');
+          adminCreateBtn.classList.remove('inline-flex');
+          chatSenderSwitchRow.classList.add('hidden');
+          chatSenderSwitchRow.classList.remove('flex');
+          setChatSenderRole('buyer');
+          selectedThreadId = currentUser.uid;
+          closeModal('creatorModal');
+        }
+      } else {
+        signInBtn.classList.remove('hidden');
+        userPill.classList.add('hidden');
+        userPill.classList.remove('inline-flex');
+        adminCreateBtn.classList.add('hidden');
+        adminCreateBtn.classList.remove('inline-flex');
+        chatSenderSwitchRow.classList.add('hidden');
+        chatSenderSwitchRow.classList.remove('flex');
+        setChatSenderRole('buyer');
+        selectedThreadId = null;
+        closeModal('creatorModal');
+      }
+
+      updateChatAuthGate();
+      renderMessages();
+      renderCatalog();
+    }
+
+    function updateChatAuthGate() {
+      const gate = document.getElementById('chatSignInGate');
+      const body = document.getElementById('chatTwoPanelBody');
+      const prompts = document.getElementById('chatQuickPrompts');
+      const form = document.getElementById('chatComposerForm');
+
+      if (!currentUser) {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        body.classList.add('hidden');
+        prompts.classList.add('hidden');
+        form.classList.add('hidden');
+      } else {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+        body.classList.remove('hidden');
+        prompts.classList.remove('hidden');
+        form.classList.remove('hidden');
+      }
+    }
+
+    function normalizeCreatedAt(val) {
+      if (typeof val === 'number') return val;
+      if (val && typeof val.toMillis === 'function') return val.toMillis();
+      if (val && typeof val.seconds === 'number') return val.seconds * 1000;
+      const parsed = Date.parse(String(val || ''));
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function normalizeSenderRole(d) {
+      const raw = String(d.sender || d.senderRole || '').toLowerCase();
+      if (raw === 'seller' || raw === 'admin') return 'seller';
+      return 'buyer';
+    }
+
+    async function initFirebaseAndSync() {
+      if (!isFirebaseConfigured) {
+        chatFirestoreActive = false;
+        firestoreActive = false;
+        updateAuthUI();
+        return;
+      }
+
+      try {
+        firebaseApp = initializeApp(firebaseConfig);
+        auth = getAuth(firebaseApp);
+        firebaseInitFailed = false;
+
+        getRedirectResult(auth).catch((err) => {
+          console.warn('Redirect sign-in note:', err);
+        });
+
+        let initialAuthCheck = true;
+        onAuthStateChanged(auth, (user) => {
+          const prevEmail = currentUser?.email || null;
+          currentUser = user || null;
+          updateAuthUI();
+
+          if (currentUser) {
+            startPresenceHeartbeat();
+            setupChatSync();
+            setupPresenceSync();
+          } else {
+            stopPresenceHeartbeat();
+            if (typeof chatUnsubscribe === 'function') {
+              chatUnsubscribe();
+              chatUnsubscribe = null;
+            }
+            if (typeof presenceUnsubscribe === 'function') {
+              presenceUnsubscribe();
+              presenceUnsubscribe = null;
+            }
+          }
+
+          if (user && (!initialAuthCheck || user.email !== prevEmail)) {
+            showToast(isAdminUser()
+              ? `Admin signed in: ${user.email}`
+              : `Signed in as ${user.email}`);
+          }
+          initialAuthCheck = false;
+        });
+
+        try {
+          db = getFirestore(firebaseApp);
+
+          try {
+            const listingsCol = collection(db, 'listings');
+            const snap = await getDocs(listingsCol);
+
+            if (!snap.empty) {
+              const remoteGames = [];
+              snap.forEach((docSnap) => {
+                const data = docSnap.data();
+                if (data && data.title) {
+                  remoteGames.push({ id: docSnap.id, ...data });
+                }
+              });
+              if (remoteGames.length > 0) {
+                games = remoteGames.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+                saveToStorage(STORAGE_KEYS.listings, games);
+                renderAZButtons();
+                renderCatalog();
+              }
+            }
+
+            onSnapshot(listingsCol, (snapshot) => {
+              if (!snapshot.empty) {
+                const live = [];
+                snapshot.forEach((docSnap) => {
+                  const d = docSnap.data();
+                  if (d && d.title) {
+                    live.push({ id: docSnap.id, ...d });
+                  }
+                });
+                if (live.length > 0) {
+                  games = live.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+                  saveToStorage(STORAGE_KEYS.listings, games);
+                  renderAZButtons();
+                  renderCatalog();
+                }
+              }
+            }, () => {
+              firestoreActive = false;
+            });
+
+            firestoreActive = true;
+          } catch {
+            firestoreActive = false;
+          }
+        } catch {
+          db = null;
+          firestoreActive = false;
+          chatFirestoreActive = false;
+        }
+      } catch (err) {
+        console.warn('Firebase initialization failed:', err);
+        firebaseInitFailed = true;
+        auth = null;
+        db = null;
+        firestoreActive = false;
+        chatFirestoreActive = false;
+      }
+      updateAuthUI();
+    }
+
+    function setupPresenceSync() {
+      if (!db || !currentUser) return;
+      if (typeof presenceUnsubscribe === 'function') {
+        presenceUnsubscribe();
+      }
+      const presCol = collection(db, 'chat_presence');
+      presenceUnsubscribe = onSnapshot(presCol, (snapshot) => {
+        const nextMap = {};
+        snapshot.forEach((docSnap) => {
+          nextMap[docSnap.id] = docSnap.data() || {};
+        });
+        presenceMap = nextMap;
+        renderMessages();
+      }, (err) => {
+        console.warn('Presence snapshot note:', err);
+      });
+    }
+
+    function setupChatSync() {
+      if (!db || !currentUser) {
+        chatFirestoreActive = false;
+        return;
+      }
+
+      if (typeof chatUnsubscribe === 'function') {
+        chatUnsubscribe();
+      }
+
+      const chatCol = collection(db, 'chat_messages');
+      const chatQuery = query(chatCol, limit(400));
+
+      chatUnsubscribe = onSnapshot(chatQuery, (snapshot) => {
+        const remoteMsgs = [];
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data() || {};
+          const msgText = typeof d.text === 'string' ? d.text.trim() : '';
+          if (msgText) {
+            const ts = normalizeCreatedAt(d.createdAt);
+            remoteMsgs.push({
+              id: docSnap.id,
+              sender: normalizeSenderRole(d),
+              senderId: d.senderId || '',
+              threadId: d.threadId || d.senderId || 'storefront-help',
+              senderName: d.senderName || '',
+              senderEmail: d.senderEmail || '',
+              senderPhoto: d.senderPhoto || '',
+              text: msgText,
+              time: d.time || (ts ? new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now'),
+              createdAt: ts
+            });
+          }
+        });
+
+        remoteMsgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        const effectiveBase = remoteMsgs.length
+          ? remoteMsgs
+          : JSON.parse(JSON.stringify(DEFAULT_MESSAGES));
+
+        if (!chatReady) {
+          messages = effectiveBase;
+          knownChatIds = new Set(messages.map(m => m.id));
+          saveToStorage(STORAGE_KEYS.messages, messages);
+          renderMessages();
+          chatReady = true;
+          chatFirestoreActive = true;
+          return;
+        }
+
+        const isDrawerClosed = document.getElementById('chatDrawer').classList.contains('translate-x-full');
+        let newIncomingCount = 0;
+        const remoteIdSet = new Set(remoteMsgs.map(m => m.id));
+
+        remoteMsgs.forEach((m) => {
+          if (!knownChatIds.has(m.id)) {
+            if (pendingLocalChatIds.has(m.id)) {
+              pendingLocalChatIds.delete(m.id);
+            } else {
+              const tId = m.threadId || m.senderId || 'storefront-help';
+              const isRelevantToUser = isAdminUser() || tId === currentUser.uid;
+              if (isRelevantToUser) {
+                playNewMessageSound();
+                newIncomingCount += 1;
+
+                if (isDrawerClosed || selectedThreadId !== tId) {
+                  threadUnreadCounts[tId] = (threadUnreadCounts[tId] || 0) + 1;
+                }
+
+                if (m.sender === 'seller' && !isAdminUser()) {
+                  addNotification('message', 'New Message from GameVault_PCc', m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+                } else if (isAdminUser() && m.sender === 'buyer') {
+                  const who = m.senderName || m.senderEmail || 'Buyer';
+                  addNotification('message', `New Message from ${who}`, m.text.slice(0, 80) + (m.text.length > 80 ? '...' : ''));
+                }
+              }
+            }
+          }
+        });
+
+        const pendingOptimistic = messages.filter(m => pendingLocalChatIds.has(m.id) && !remoteIdSet.has(m.id));
+        const merged = [...effectiveBase, ...pendingOptimistic].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        messages = merged;
+        knownChatIds = new Set(messages.map(m => m.id));
+        saveToStorage(STORAGE_KEYS.messages, messages);
+        renderMessages();
+
+        if (newIncomingCount > 0 && isDrawerClosed) {
+          const badge = document.getElementById('msgUnreadBadge');
+          const current = parseInt(badge.textContent || '0', 10) || 0;
+          badge.textContent = String(Math.min(99, current + newIncomingCount));
+          badge.classList.remove('hidden');
+        }
+
+        chatFirestoreActive = true;
+      }, (err) => {
+        console.warn('Live Chat Firestore unavailable, using local fallback:', err);
+        chatFirestoreActive = false;
+      });
+
+      chatFirestoreActive = true;
+    }
+
+    async function handleGoogleSignIn() {
+      if (!isFirebaseConfigured || firebaseInitFailed || !auth) {
+        showToast('Google Sign-In is currently unavailable. Please contact Live Chat support.');
+        return;
+      }
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redirErr) {
+            showToast('Sign-In failed: ' + (redirErr?.message || 'Try again'));
+            return;
+          }
+        }
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          showToast('Google Sign-In window closed.');
+          return;
+        }
+        showToast('Sign-In failed: ' + (err?.message || 'Check authorized domain in Firebase Console'));
+      }
+    }
+
+    async function handleGoogleSignOut() {
+      if (!auth) return;
+      try {
+        await writePresence(false);
+        stopPresenceHeartbeat();
+        await signOut(auth);
+        currentUser = null;
+        updateAuthUI();
+        showToast('Signed out');
+      } catch (err) {
+        showToast('Sign out error: ' + (err?.message || 'Unknown error'));
+      }
+    }
+
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNewMessageSound() {
+      if (isMuted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const notes = [659.25, 880.0];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+        gain.gain.setValueAtTime(0.001, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.09 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.24);
+      });
+    }
+
+    function playNewOrderSound() {
+      if (isMuted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const chord = [523.25, 659.25, 783.99, 1046.5];
+      chord.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.075);
+
+        gain.gain.setValueAtTime(0.001, now + i * 0.075);
+        gain.gain.exponentialRampToValueAtTime(0.19, now + i * 0.075 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.42);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.075);
+        osc.stop(now + i * 0.075 + 0.45);
+      });
+    }
+
+    function toggleSound() {
+      isMuted = !isMuted;
+      saveToStorage(STORAGE_KEYS.muted, isMuted);
+      updateSoundUI();
+      if (!isMuted) {
+        playNewMessageSound();
+        showToast('Alert sounds unmuted');
+      } else {
+        showToast('Alert sounds muted');
+      }
+    }
+
+    function updateSoundUI() {
+      document.getElementById('soundOnIcon').classList.toggle('hidden', isMuted);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', !isMuted);
+    }
+
+    function switchCatalogView(view) {
+      currentCatalogView = view;
+      const btnAcc = document.getElementById('navGameAccounts');
+      const btnAZ = document.getElementById('navAZGames');
+      const heading = document.getElementById('catalogHeading');
+
+      if (view === 'accounts') {
+        btnAcc.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer whitespace-nowrap';
+        btnAZ.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap';
+        heading.textContent = 'Game Accounts Catalog';
+        document.getElementById('sortSelect').value = 'featured';
+      } else {
+        btnAZ.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 cursor-pointer whitespace-nowrap';
+        btnAcc.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap';
+        heading.textContent = 'A To Z Games Directory';
+        document.getElementById('sortSelect').value = 'az';
+      }
+      renderCatalog();
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAZButtons() {
+      const container = document.getElementById('azButtons');
+      const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+      const availableLetters = new Set(games.map(g => g.title.trim().charAt(0).toUpperCase()));
+
+      container.innerHTML = letters.map(letter => {
+        const isActive = activeLetter === letter;
+        const hasGames = letter === 'ALL' || availableLetters.has(letter);
+        const baseCls = isActive
+          ? 'bg-emerald-400 text-black font-extrabold border-emerald-300'
+          : hasGames
+            ? 'bg-black/70 text-slate-200 border-white/15 hover:border-cyan-400/50 hover:text-cyan-300'
+            : 'bg-black/30 text-slate-600 border-white/5 opacity-50 cursor-not-allowed';
+
+        return `<button ${!hasGames ? 'disabled' : ''} onclick="selectAZLetter('${letter}')" class="min-w-[30px] h-7 px-2 rounded-md border text-[11px] font-bold transition ${baseCls} ${hasGames ? 'cursor-pointer' : ''}">${letter}</button>`;
+      }).join('');
+    }
+
+    function selectAZLetter(letter) {
+      activeLetter = letter;
+      renderAZButtons();
+      renderCatalog();
+    }
+
+    function resetAZFilter() {
+      activeLetter = 'ALL';
+      document.getElementById('searchInput').value = '';
+      renderAZButtons();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('sortSelect').value;
+      const admin = isAdminUser();
+
+      let list = [...games];
+
+      if (activeLetter !== 'ALL') {
+        list = list.filter(g => g.title.trim().toUpperCase().startsWith(activeLetter));
+      }
+
+      if (query) {
+        list = list.filter(g =>
+          g.title.toLowerCase().includes(query) ||
+          g.description.toLowerCase().includes(query) ||
+          (g.tag || '').toLowerCase().includes(query)
+        );
+      }
+
+      if (sortMode === 'az') {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortMode === 'za') {
+        list.sort((a, b) => b.title.localeCompare(a.title));
+      } else if (sortMode === 'newest') {
+        list.sort((a, b) => normalizeCreatedAt(b.createdAt) - normalizeCreatedAt(a.createdAt));
+      }
+
+      document.getElementById('catalogCountBadge').textContent = `${list.length} ${list.length === 1 ? 'Title' : 'Titles'}`;
+      const grid = document.getElementById('gamesGrid');
+      const empty = document.getElementById('emptyCatalog');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(game => {
+        const thumb = (game.images && game.images[0]) || '';
+        const hasClip = Boolean(game.clipUrl);
+        return `
+          <article
+            class="gv-card gv-sheen rounded-2xl overflow-hidden flex flex-col justify-between group"
+            onmouseenter="handleCardHoverEnter(this, '${escapeAttr(game.id)}')"
+            onmouseleave="handleCardHoverLeave(this)"
+          >
+            <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openDetailById('${escapeAttr(game.id)}')">
+              <img
+                src="${escapeHtml(thumb)}"
+                alt="${escapeHtml(game.title)}"
+                loading="lazy"
+                class="card-poster w-full h-full object-cover transition duration-500"
+              />
+              ${hasClip ? `
+                <video
+                  class="card-clip absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"
+                  muted
+                  playsinline
+                  preload="none"
+                  data-src="${escapeHtml(game.clipUrl)}"
+                  data-start="${game.clipStart || 1.5}"
+                ></video>
+              ` : ''}
+
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-white/15 text-[10px] font-bold text-cyan-300 uppercase">
+                  ${escapeHtml(game.tag || 'GAME ACCOUNT')}
+                </span>
+                <span class="px-2 py-0.5 rounded bg-black/80 backdrop-blur border border-emerald-400/40 text-[10px] font-bold text-emerald-300">
+                  $2.99
+                </span>
+              </div>
+
+              <div class="clip-indicator hidden absolute bottom-2 left-2.5 z-10 px-2 py-0.5 rounded bg-rose-500/90 text-white text-[10px] font-bold uppercase tracking-wider items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                <span>${hasClip ? 'Highlight Clip' : 'Gallery Preview'}</span>
+              </div>
+              <div class="clip-bar hidden absolute bottom-0 left-0 right-0 h-1 bg-emerald-400 z-10 clip-progress-active"></div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openDetailById('${escapeAttr(game.id)}')" class="font-display text-lg font-bold text-white leading-tight uppercase group-hover:text-emerald-300 transition cursor-pointer line-clamp-1">
+                    ${escapeHtml(game.title)}
+                  </h3>
+                  ${admin ? `
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="openEditModal('${escapeAttr(game.id)}')" title="Admin Edit Listing" class="px-1.5 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/35 text-[10px] font-bold text-cyan-300 cursor-pointer">
+                        Edit
+                      </button>
+                      <button onclick="deleteListing('${escapeAttr(game.id)}')" title="Admin Delete Listing" class="px-1.5 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/35 text-[10px] font-bold text-rose-300 cursor-pointer">
+                        Del
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  ${escapeHtml(game.description)}
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-white/8 flex items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-lg font-extrabold text-emerald-400">$2.99</span>
+                    <span class="text-[10px] text-cyan-300 font-semibold">0% Fee</span>
+                  </div>
+                  <div class="text-[10px] text-amber-300/90">2-Day Hold Window</div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openDetailById('${escapeAttr(game.id)}')" class="gv-sheen px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-200 cursor-pointer">
+                    Preview
+                  </button>
+                  <button onclick="openCheckoutById('${escapeAttr(game.id)}')" class="gv-sheen px-3.5 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+                    Buy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleCardHoverEnter(cardEl) {
+      const video = cardEl.querySelector('.card-clip');
+      const poster = cardEl.querySelector('.card-poster');
+      const indicator = cardEl.querySelector('.clip-indicator');
+      const bar = cardEl.querySelector('.clip-bar');
+
+      if (indicator) {
+        indicator.classList.remove('hidden');
+        indicator.classList.add('inline-flex');
+      }
+      if (bar) bar.classList.remove('hidden');
+
+      if (video) {
+        if (!video.src && video.dataset.src) {
+          video.src = video.dataset.src;
+        }
+        const clipStart = parseFloat(video.dataset.start || '1.5');
+        const clipEnd = clipStart + 5.0;
+
+        video._highlightHandler = () => {
+          if (video.currentTime >= clipEnd) {
+            video.currentTime = clipStart;
+          }
+        };
+        video.addEventListener('timeupdate', video._highlightHandler);
+
+        const startPlayback = () => {
+          try {
+            if (video.duration && video.duration > clipStart + 1) {
+              video.currentTime = clipStart;
+            }
+          } catch {}
+          video.classList.remove('opacity-0');
+          video.classList.add('opacity-100');
+          video.play().catch(() => {
+            if (poster) poster.classList.add('is-hover-fallback-zoom');
+          });
+        };
+
+        if (video.readyState >= 1) {
+          startPlayback();
+        } else {
+          video._loadedHandler = startPlayback;
+          video.addEventListener('loadedmetadata', video._loadedHandler, { once: true });
+          video.load();
+        }
+      } else if (poster) {
+        poster.classList.add('is-hover-fallback-zoom');
+      }
+    }
+
+    function handleCardHoverLeave(cardEl) {
+      const video = cardEl.querySelector('.card-clip');
+      const poster = cardEl.querySelector('.card-poster');
+      const indicator = cardEl.querySelector('.clip-indicator');
+      const bar = cardEl.querySelector('.clip-bar');
+
+      if (indicator) {
+        indicator.classList.add('hidden');
+        indicator.classList.remove('inline-flex');
+      }
+      if (bar) bar.classList.add('hidden');
+      if (poster) poster.classList.remove('is-hover-fallback-zoom');
+
+      if (video) {
+        if (video._highlightHandler) {
+          video.removeEventListener('timeupdate', video._highlightHandler);
+        }
+        if (video._loadedHandler) {
+          video.removeEventListener('loadedmetadata', video._loadedHandler);
+        }
+        video.pause();
+        video.classList.remove('opacity-100');
+        video.classList.add('opacity-0');
+        try {
+          video.currentTime = 0;
+        } catch {}
+      }
+    }
+
+    function openDetailById(id) {
+      const game = games.find(g => g.id === id);
+      if (!game) return;
+
+      document.getElementById('detailTitle').textContent = game.title;
+      document.getElementById('detailDesc').textContent = game.description;
+      document.getElementById('detailTags').innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-white/10 text-cyan-300 text-[11px] font-bold">${escapeHtml(game.tag || 'GAME ACCOUNT')}</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">0% COMMISSION</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[11px] font-bold">2-DAY TEST HOLD</span>
+      `;
+      document.getElementById('detailBuyBtn').onclick = () => {
+        closeModal('detailModal');
+        openCheckoutById(game.id);
+      };
+
+      const imgs = (game.images && game.images.length) ? game.images : [''];
+      setDetailStageImage(imgs[0]);
+
+      const thumbsEl = document.getElementById('detailThumbs');
+      let thumbButtons = imgs.slice(0, 3).map((src, idx) => `
+        <button onclick="setDetailStageImage('${escapeAttr(src)}')" class="aspect-video rounded-lg overflow-hidden border border-white/15 hover:border-emerald-400 cursor-pointer bg-black">
+          <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      if (game.clipUrl) {
+        thumbButtons += `
+          <button onclick="setDetailStageVideo('${escapeAttr(game.clipUrl)}')" class="aspect-video rounded-lg overflow-hidden border border-rose-500/50 hover:border-rose-400 bg-rose-500/15 flex flex-col items-center justify-center text-rose-300 text-[11px] font-bold cursor-pointer">
+            <span>▶ Play</span>
+            <span>Highlight Clip</span>
+          </button>
+        `;
+      } else {
+        thumbButtons += `
+          <div class="aspect-video rounded-lg border border-white/10 bg-black/50 flex items-center justify-center text-[10px] text-slate-500 text-center px-1">
+            No Clip Attached
+          </div>
+        `;
+      }
+      thumbsEl.innerHTML = thumbButtons;
+      openModal('detailModal');
+    }
+
+    function setDetailStageImage(src) {
+      document.getElementById('detailMediaStage').innerHTML = `<img src="${escapeHtml(src)}" class="w-full h-full object-cover" alt="Game preview" />`;
+    }
+
+    function setDetailStageVideo(src) {
+      document.getElementById('detailMediaStage').innerHTML = `<video src="${escapeHtml(src)}" controls autoplay muted playsinline loop class="w-full h-full object-cover"></video>`;
+    }
+
+    function openCheckoutById(id) {
+      const game = games.find(g => g.id === id) || games[0];
+      currentCheckoutGame = game;
+      document.getElementById('checkoutGameTitle').textContent = game.title;
+      document.getElementById('checkoutThumb').src = (game.images && game.images[0]) || '';
+      document.getElementById('checkoutTxInput').value = '';
+      selectPaymentRail(selectedRail);
+      renderWalletQrSvg();
+      openModal('checkoutModal');
+    }
+
+    function openWalletGuideModal() {
+      openCheckoutById(games[0]?.id || 'elden-ring');
+    }
+
+    function selectPaymentRail(rail) {
+      selectedRail = rail;
+      ['binance', 'trust', 'polygon'].forEach(r => {
+        const el = document.getElementById(`rail-${r}`);
+        if (r === rail) {
+          el.className = 'rail-btn p-2.5 rounded-xl border border-emerald-400 bg-emerald-500/15 text-left cursor-pointer';
+        } else {
+          el.className = 'rail-btn p-2.5 rounded-xl border border-white/10 bg-black/50 hover:border-white/25 text-left cursor-pointer';
+        }
+      });
+
+      const guideMap = {
+        binance: 'Open Binance App → Withdraw / On-Chain Send → Select USDT/USDC on Polygon or BEP20 → Send exact $2.99 to the address above (0% GameVault_PCc fee).',
+        trust: 'Open Trust Wallet → Select Polygon / Ethereum / BNB Smart Chain → Tap Send → Paste address above & confirm exact $2.99.',
+        polygon: 'Use MetaMask or any Polygon / EVM wallet → Network: Polygon PoS (low gas) → Send $2.99 USDC/USDT/POL to the address above.'
+      };
+      const badgeMap = {
+        binance: 'Binance • Polygon / BEP20',
+        trust: 'Trust Wallet • Multi-EVM',
+        polygon: 'Polygon / EVM • Low Gas'
+      };
+      document.getElementById('railGuideText').textContent = guideMap[rail];
+      document.getElementById('railBadge').textContent = badgeMap[rail];
+    }
+
+    function copyWalletAddress() {
+      const lbl = document.getElementById('copyWalletLabel');
+      navigator.clipboard?.writeText(WALLET_ADDRESS).catch(() => {});
+      lbl.textContent = 'Copied!';
+      showToast('Wallet address copied: ' + WALLET_ADDRESS.slice(0, 10) + '...');
+      setTimeout(() => { lbl.textContent = 'Copy Address'; }, 2000);
+    }
+
+    function renderWalletQrSvg() {
+      const size = 21;
+      let seed = 0;
+      for (let i = 0; i < WALLET_ADDRESS.length; i++) {
+        seed = (seed * 31 + WALLET_ADDRESS.charCodeAt(i)) >>> 0;
+      }
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const finderFill = (r, c, top, left) => {
+        const dr = r - top, dc = c - left;
+        return dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+      };
+
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let on = false;
+          if (r < 7 && c < 7) on = finderFill(r, c, 0, 0);
+          else if (r < 7 && c >= size - 7) on = finderFill(r, c, 0, size - 7);
+          else if (r >= size - 7 && c < 7) on = finderFill(r, c, size - 7, 0);
+          else if (!isFinder(r, c)) {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            on = ((seed >>> 24) & 1) === 1;
+          }
+          if (on) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#07080b"/>`;
+          }
+        }
+      }
+      document.getElementById('walletQrContainer').innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full" shape-rendering="crispEdges">
+          <rect width="${size}" height="${size}" fill="#ffffff"/>
+          ${rects}
+        </svg>
+      `;
+    }
+
+    async function confirmOrder() {
+      if (!currentCheckoutGame) return;
+      if (!currentUser) {
+        showToast('Please sign in with Google to open your Live Chat order ticket.');
+        toggleChatDrawer(true);
+        return;
+      }
+      const tx = document.getElementById('checkoutTxInput').value.trim() || 'Pending TX Verification';
+
+      playNewOrderSound();
+
+      addNotification(
+        'order',
+        `New Order: ${currentCheckoutGame.title} ($2.99)`,
+        `Rail: ${selectedRail.toUpperCase()} • 0% Commission • 2-Day Hold active (${tx})`
+      );
+
+      await pushChatMessage(
+        'seller',
+        `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`,
+        currentUser.uid
+      );
+
+      closeModal('checkoutModal');
+      showToast('Order placed! Live Chat delivery ticket created.');
+      toggleChatDrawer(true);
+    }
+
+    function openCreatorModal() {
+      if (!isAdminUser()) {
+        showToast('Admin sign-in required.');
+        return;
+      }
+      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      document.getElementById('editingGameId').value = '';
+      document.getElementById('creatorModalTitle').textContent = 'GameVault_PCc Admin Listing Creator';
+      document.getElementById('creatorSubmitBtn').textContent = 'Publish Listing ($2.99 Flat)';
+      document.getElementById('createTitle').value = '';
+      document.getElementById('createTag').value = 'ACTION PC';
+      document.getElementById('createDesc').value = '';
+      document.getElementById('createClipUrl').value = '';
+      document.getElementById('createImg1').value = '';
+      document.getElementById('createImg2').value = '';
+      document.getElementById('createImg3').value = '';
+      document.getElementById('previewImg1').src = 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
+      document.getElementById('previewImg2').src = 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
+      document.getElementById('previewImg3').src = 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=200&w=280';
+      document.getElementById('creatorErrorBox').classList.add('hidden');
+      document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
+      openModal('creatorModal');
+    }
+
+    function openEditModal(id) {
+      if (!isAdminUser()) {
+        showToast('Admin sign-in required.');
+        return;
+      }
+      const game = games.find(g => g.id === id);
+      if (!game) return;
+
+      uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
+      document.getElementById('editingGameId').value = game.id;
+      document.getElementById('creatorModalTitle').textContent = 'Admin Edit Listing';
+      document.getElementById('creatorSubmitBtn').textContent = 'Save Changes ($2.99 Flat)';
+      document.getElementById('createTitle').value = game.title || '';
+      document.getElementById('createTag').value = game.tag || 'GAME ACCOUNT';
+      document.getElementById('createDesc').value = game.description || '';
+      document.getElementById('createClipUrl').value = (game.clipUrl && !game.clipUrl.startsWith('data:')) ? game.clipUrl : '';
+      if (game.clipUrl && game.clipUrl.startsWith('data:')) {
+        uploadedMediaDraft.clip = game.clipUrl;
+        document.getElementById('clipUploadStatus').textContent = 'Uploaded clip attached.';
+      } else {
+        document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
+      }
+
+      const imgs = game.images || [];
+      [0, 1, 2].forEach(idx => {
+        const val = imgs[idx] || '';
+        const slot = idx + 1;
+        if (val.startsWith('data:')) {
+          uploadedMediaDraft[`img${slot}`] = val;
+          document.getElementById(`createImg${slot}`).value = '';
+        } else {
+          document.getElementById(`createImg${slot}`).value = val;
+        }
+        if (val) document.getElementById(`previewImg${slot}`).src = val;
+      });
+
+      document.getElementById('creatorErrorBox').classList.add('hidden');
+      openModal('creatorModal');
+    }
+
+    function updateCreatorPreview(slot, url) {
+      if (url && url.trim()) {
+        document.getElementById(`previewImg${slot}`).src = url.trim();
+      }
+    }
+
+    function handleMediaUpload(input, target) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result;
+        if (target === 'clip') {
+          uploadedMediaDraft.clip = result;
+          document.getElementById('createClipUrl').value = '';
+          document.getElementById('clipUploadStatus').textContent = `Clip attached: ${file.name}`;
+        } else {
+          const slot = target.replace('img', '');
+          uploadedMediaDraft[target] = result;
+          document.getElementById(`createImg${slot}`).value = '';
+          document.getElementById(`previewImg${slot}`).src = result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitListingForm(e) {
+      e.preventDefault();
+      if (!isAdminUser()) {
+        showToast('Unauthorized: Admin Google account required.');
+        closeModal('creatorModal');
+        return;
+      }
+
+      const editingId = document.getElementById('editingGameId').value.trim();
+      const title = document.getElementById('createTitle').value.trim();
+      const desc = document.getElementById('createDesc').value.trim();
+      const tag = document.getElementById('createTag').value.trim() || 'GAME ACCOUNT';
+
+      const img1 = uploadedMediaDraft.img1 || document.getElementById('createImg1').value.trim() || 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
+      const img2 = uploadedMediaDraft.img2 || document.getElementById('createImg2').value.trim() || 'https://images.pexels.com/photos/9072388/pexels-photo-9072388.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
+      const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
+      const clipUrl = uploadedMediaDraft.clip || document.getElementById('createClipUrl').value.trim();
+
+      const targetId = editingId || ('gv-' + Date.now());
+      const existing = editingId ? games.find(g => g.id === editingId) : null;
+
+      const gameData = {
+        id: targetId,
+        title,
+        tag: tag.toUpperCase(),
+        description: desc,
+        price: 2.99,
+        clipStart: existing?.clipStart || 0.5,
+        clipUrl,
+        images: [img1, img2, img3],
+        createdAt: existing?.createdAt || Date.now()
+      };
+
+      if (editingId) {
+        games = games.map(g => g.id === editingId ? gameData : g);
+      } else {
+        games.unshift(gameData);
+      }
+      saveToStorage(STORAGE_KEYS.listings, games);
+
+      if (firestoreActive && db) {
+        try {
+          await setDoc(doc(db, 'listings', targetId), gameData);
+        } catch (fsErr) {
+          console.warn('Cloud sync note:', fsErr);
+        }
+      }
+
+      activeLetter = 'ALL';
+      renderAZButtons();
+      renderCatalog();
+      closeModal('creatorModal');
+
+      if (!editingId) {
+        addNotification('message', 'New Listing Published', `${gameData.title} listed at $2.99 flat (0% commission).`);
+        playNewMessageSound();
+        showToast(`Published "${gameData.title}" at $2.99!`);
+      } else {
+        showToast(`Updated "${gameData.title}"!`);
+      }
+    }
+
+    async function deleteListing(id) {
+      if (!isAdminUser()) {
+        showToast('Only the verified Admin can delete listings.');
+        return;
+      }
+      games = games.filter(g => g.id !== id);
+      saveToStorage(STORAGE_KEYS.listings, games);
+
+      if (firestoreActive && db) {
+        try {
+          await deleteDoc(doc(db, 'listings', id));
+        } catch (fsErr) {
+          console.warn('Cloud delete note:', fsErr);
+        }
+      }
+
+      renderAZButtons();
+      renderCatalog();
+      showToast('Listing removed.');
+    }
+
+    function toggleChatDrawer(open) {
+      const drawer = document.getElementById('chatDrawer');
+      const backdrop = document.getElementById('chatDrawerBackdrop');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+        document.getElementById('msgUnreadBadge').textContent = '0';
+        document.getElementById('msgUnreadBadge').classList.add('hidden');
+        updateChatAuthGate();
+        renderMessages();
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function setChatSenderRole(role) {
+      if (role === 'seller' && !isAdminUser()) {
+        role = 'buyer';
+      }
+      chatSenderRole = role;
+      const buyerBtn = document.getElementById('roleBuyerBtn');
+      const sellerBtn = document.getElementById('roleSellerBtn');
+      if (!buyerBtn || !sellerBtn) return;
+      if (role === 'buyer') {
+        buyerBtn.className = 'px-2 py-0.5 rounded bg-white/15 text-white font-semibold cursor-pointer';
+        sellerBtn.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer';
+      } else {
+        sellerBtn.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold flex items-center gap-1 cursor-pointer';
+        buyerBtn.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-white font-semibold cursor-pointer';
+      }
+    }
+
+    function buildThreadsList() {
+      const map = new Map();
+
+      messages.forEach((m) => {
+        const tId = m.threadId || m.senderId || 'storefront-help';
+        if (!map.has(tId)) {
+          map.set(tId, {
+            threadId: tId,
+            buyerId: m.sender === 'buyer' ? (m.senderId || tId) : tId,
+            name: m.senderName || (tId === 'storefront-help' ? 'GameVault_PCc' : `Buyer #${tId.slice(0, 5)}`),
+            email: m.senderEmail || '',
+            photo: m.senderPhoto || '',
+            lastText: m.text,
+            lastTime: m.time || '',
+            lastAt: m.createdAt || 0
+          });
+        }
+        const entry = map.get(tId);
+        if ((m.createdAt || 0) >= (entry.lastAt || 0)) {
+          entry.lastText = m.text;
+          entry.lastTime = m.time || '';
+          entry.lastAt = m.createdAt || 0;
+        }
+        if (m.sender === 'buyer') {
+          if (m.senderName) entry.name = m.senderName;
+          if (m.senderEmail) entry.email = m.senderEmail;
+          if (m.senderPhoto) entry.photo = m.senderPhoto;
+          if (m.senderId) entry.buyerId = m.senderId;
+        }
+      });
+
+      if (currentUser && !isAdminUser()) {
+        const myId = currentUser.uid;
+        if (!map.has(myId)) {
+          map.set(myId, {
+            threadId: myId,
+            buyerId: myId,
+            name: getUserLabel(currentUser),
+            email: currentUser.email || '',
+            photo: currentUser.photoURL || '',
+            lastText: 'Start your private chat with GameVault_PCc',
+            lastTime: 'Now',
+            lastAt: Date.now()
+          });
+        }
+      }
+
+      if (isAdminUser() && map.size === 0) {
+        map.set('storefront-help', {
+          threadId: 'storefront-help',
+          buyerId: 'storefront-help',
+          name: 'Storefront Support',
+          email: '',
+          photo: '',
+          lastText: 'Waiting for buyer messages...',
+          lastTime: '',
+          lastAt: 0
+        });
+      }
+
+      const arr = Array.from(map.values());
+      if (!isAdminUser() && currentUser) {
+        return arr.filter(t => t.threadId === currentUser.uid);
+      }
+      return arr.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
+    }
+
+    function selectChatThread(threadId) {
+      selectedThreadId = threadId;
+      threadUnreadCounts[threadId] = 0;
+      renderMessages();
+    }
+
+    function renderAvatarEl(name, photo, sizeCls = 'w-8 h-8', textCls = 'text-xs') {
+      if (photo) {
+        return `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="${sizeCls} rounded-full object-cover border border-white/15 shrink-0" />`;
+      }
+      const initial = getInitialLetter(name);
+      return `<div class="${sizeCls} rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-bold ${textCls} flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>`;
+    }
+
+    function renderMessages() {
+      if (!currentUser) return;
+
+      const threads = buildThreadsList();
+      if (!selectedThreadId || !threads.some(t => t.threadId === selectedThreadId)) {
+        selectedThreadId = threads[0]?.threadId || currentUser.uid;
+      }
+
+      const sidebar = document.getElementById('chatThreadSidebar');
+      const threadListEl = document.getElementById('chatThreadList');
+      document.getElementById('threadCountLabel').textContent = String(threads.length);
+
+      if (!isAdminUser() && threads.length <= 1) {
+        sidebar.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('hidden');
+      }
+
+      threadListEl.innerHTML = threads.map((t) => {
+        const isSelected = t.threadId === selectedThreadId;
+        const unread = threadUnreadCounts[t.threadId] || 0;
+        const online = isPresenceOnline(t.buyerId);
+        return `
+          <div class="relative p-2.5 cursor-pointer transition ${isSelected ? 'bg-emerald-500/12 border-l-2 border-emerald-400' : 'hover:bg-white/5'}" onclick="selectChatThread('${escapeAttr(t.threadId)}')">
+            ${unread > 0 ? `
+              <span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-extrabold inline-block mb-1 shadow">
+                ${unread} NEW
+              </span>
+            ` : ''}
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="relative shrink-0">
+                ${renderAvatarEl(t.name, t.photo, 'w-8 h-8', 'text-xs')}
+                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#07090d]"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</span>
+                  <span class="text-[9px] text-slate-500 shrink-0">${escapeHtml(t.lastTime)}</span>
+                </div>
+                <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(t.lastText)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeThread = threads.find(t => t.threadId === selectedThreadId) || {
+        threadId: currentUser.uid,
+        buyerId: currentUser.uid,
+        name: getUserLabel(currentUser),
+        photo: currentUser.photoURL || ''
+      };
+
+      const headerAvatarWrap = document.getElementById('activeThreadAvatar');
+      headerAvatarWrap.outerHTML = `<div id="activeThreadAvatar">${renderAvatarEl(activeThread.name, activeThread.photo, 'w-8 h-8', 'text-xs')}</div>`;
+
+      document.getElementById('activeThreadTitle').textContent = isAdminUser() ? activeThread.name : 'GameVault_PCc';
+      const targetPresenceUid = isAdminUser() ? activeThread.buyerId : null;
+      const isOnline = isAdminUser() ? isPresenceOnline(targetPresenceUid) : true;
+      const statusDot = document.getElementById('activeThreadStatusDot');
+      const statusText = document.getElementById('activeThreadPresenceText');
+      statusDot.className = `absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-slate-500'} border-2 border-[#080a0f]`;
+      statusText.textContent = isAdminUser() ? formatPresenceText(targetPresenceUid) : 'Online';
+      statusText.className = `text-[10px] font-medium truncate ${isOnline ? 'text-emerald-400' : 'text-slate-400'}`;
+      document.getElementById('activeThreadBadge').textContent = isAdminUser() ? (activeThread.email || 'Buyer') : 'Private Thread';
+
+      const threadMsgs = messages.filter(m => {
+        const mThread = m.threadId || m.senderId || 'storefront-help';
+        return mThread === selectedThreadId;
+      });
+
+      const container = document.getElementById('chatMessages');
+      if (!threadMsgs.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">No messages in this thread yet. Send a message below.</div>`;
+        return;
+      }
+
+      container.innerHTML = threadMsgs.map(m => {
+        const isSeller = m.sender === 'seller';
+        if (isSeller) {
+          return `
+            <div class="flex flex-col items-end space-y-1">
+              <div class="flex items-center gap-1.5 px-1">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#10141c] border border-emerald-400/35 text-[10px] font-bold text-emerald-300">
+                  <svg class="w-2.5 h-2.5 text-sky-400"><use href="#steam-logo"/></svg>
+                  GameVault_PCc
+                </span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
+              </div>
+              <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-[#10151e] border border-emerald-400/25 text-xs text-slate-100 leading-relaxed shadow">
+                ${escapeHtml(m.text)}
+              </div>
+            </div>
+          `;
+        }
+        const buyerLabel = m.senderName || 'Buyer';
+        return `
+          <div class="flex flex-col items-start space-y-1">
+            <div class="flex items-center gap-1.5 px-1">
+              ${renderAvatarEl(buyerLabel, m.senderPhoto, 'w-4 h-4', 'text-[9px]')}
+              <span class="text-[10px] font-bold text-slate-300">${escapeHtml(buyerLabel)}</span>
+              <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
+            </div>
+            <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-[#161922] border border-white/10 text-xs text-slate-200 leading-relaxed">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function pushChatMessage(sender, text, explicitThreadId = null) {
+      if (!currentUser) {
+        showToast('Please sign in with Google before sending messages.');
+        return null;
+      }
+
+      const id = 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const targetThread = isAdminUser()
+        ? (explicitThreadId || selectedThreadId || currentUser.uid)
+        : currentUser.uid;
+
+      if (!selectedThreadId) {
+        selectedThreadId = targetThread;
+      }
+
+      const msg = {
+        id,
+        sender,
+        senderId: currentUser.uid,
+        threadId: targetThread,
+        senderName: sender === 'seller' ? 'GameVault_PCc' : getUserLabel(currentUser),
+        senderEmail: currentUser.email || '',
+        senderPhoto: sender === 'seller' ? '' : (currentUser.photoURL || ''),
+        text,
+        time: now,
+        createdAt: Date.now()
+      };
+
+      messages.push(msg);
+      knownChatIds.add(id);
+      saveToStorage(STORAGE_KEYS.messages, messages);
+      renderMessages();
+
+      if (chatFirestoreActive && db) {
+        try {
+          pendingLocalChatIds.add(id);
+          await setDoc(doc(db, 'chat_messages', id), msg);
+          await writePresence(true);
+        } catch (err) {
+          console.warn('Chat write fallback to local:', err);
+          pendingLocalChatIds.delete(id);
+          chatFirestoreActive = false;
+        }
+      }
+
+      return msg;
+    }
+
+    function sendQuickChatPrompt(text) {
+      if (!currentUser) {
+        toggleChatDrawer(true);
+        showToast('Sign in with Google first to send a message.');
+        return;
+      }
+      if (!isAdminUser()) {
+        chatSenderRole = 'buyer';
+        setChatSenderRole('buyer');
+      }
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit({ preventDefault: () => {} });
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        toggleChatDrawer(true);
+        showToast('Please sign in with Google to chat.');
+        return;
+      }
+
+      const input = document.getElementById('chatInput');
+      const text = (input.value || '').trim();
+      if (!text) return;
+      input.value = '';
+
+      const activeTid = isAdminUser() ? selectedThreadId : currentUser.uid;
+      await pushChatMessage(chatSenderRole, text, activeTid);
+      playNewMessageSound();
+
+      if (chatSenderRole === 'buyer' && text.trim().length > 3) {
+        const reply = buildSmartSellerReply(text);
+        if (reply) {
+          setTimeout(async () => {
+            await pushChatMessage('seller', reply, activeTid);
+            playNewMessageSound();
+            if (!chatFirestoreActive) {
+              addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
+            }
+          }, 650);
+        }
+      }
+    }
+
+    function buildSmartSellerReply(q) {
+      const lower = (q || '').toLowerCase();
+      if (/(2[- ]?day|48\s?h|hold|swap|test|refund|replace|change)/.test(lower)) {
+        return '2-Day Hold: test any Game Account for 48 hours. Need help, a swap, or a change? Reply here in Live Chat.';
+      }
+      if (/(commission|fee|0%|1%)/.test(lower)) {
+        return '0% buyer commission — every Game Account is $2.99 flat with $0.00 extra fees.';
+      }
+      if (/(price|cost|how much|\$2\.99|\b2\.99\b)/.test(lower)) {
+        return 'All Game Accounts are $2.99 flat with 0% buyer commission.';
+      }
+      if (/(pay|payment|binance|trust|polygon|evm|wallet|crypto|usdt|usdc|bnb|pol|0x)/.test(lower)) {
+        return `Pay $2.99 via Binance, Trust Wallet, or Polygon/EVM to ${WALLET_ADDRESS} (copy & QR in checkout).`;
+      }
+      return null;
+    }
+
+    function toggleNotifications() {
+      document.getElementById('notifDropdown').classList.toggle('hidden');
+      renderNotifications();
+    }
+
+    function addNotification(type, title, body) {
+      notifications.unshift({
+        id: 'n-' + Date.now(),
+        type,
+        title,
+        body,
+        time: 'Just now',
+        read: false
+      });
+      if (notifications.length > 20) notifications.pop();
+      saveToStorage(STORAGE_KEYS.notifications, notifications);
+      renderNotifications();
+    }
+
+    function markAllNotificationsRead() {
+      notifications.forEach(n => { n.read = true; });
+      saveToStorage(STORAGE_KEYS.notifications, notifications);
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+
+      const list = document.getElementById('notifList');
+      list.innerHTML = notifications.map(n => `
+        <div onclick="handleNotifClick('${escapeAttr(n.id)}')" class="p-3 hover:bg-white/5 cursor-pointer flex items-start gap-2.5 ${n.read ? 'opacity-65' : 'bg-emerald-500/[0.04]'}">
+          <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${n.type === 'order' ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(n.title)}</span>
+              <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(n.time)}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${escapeHtml(n.body)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleNotifClick(id) {
+      const item = notifications.find(n => n.id === id);
+      if (item) item.read = true;
+      saveToStorage(STORAGE_KEYS.notifications, notifications);
+      renderNotifications();
+      document.getElementById('notifDropdown').classList.add('hidden');
+      toggleChatDrawer(true);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'detailModal') {
+        document.getElementById('detailMediaStage').innerHTML = '';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('notifDropdown');
+      const btn = document.getElementById('notifBellBtn');
+      if (!dd.classList.contains('hidden') && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      writePresence(false);
+    });
+    window.addEventListener('beforeunload', () => {
+      writePresence(false);
+    });
+
+    Object.assign(window, {
+      handleGoogleSignIn,
+      handleGoogleSignOut,
+      switchCatalogView,
+      selectAZLetter,
+      resetAZFilter,
+      renderCatalog,
+      handleCardHoverEnter,
+      handleCardHoverLeave,
+      openDetailById,
+      setDetailStageImage,
+      setDetailStageVideo,
+      openCheckoutById,
+      openWalletGuideModal,
+      selectPaymentRail,
+      copyWalletAddress,
+      confirmOrder,
+      openCreatorModal,
+      openEditModal,
+      updateCreatorPreview,
+      handleMediaUpload,
+      submitListingForm,
+      deleteListing,
+      toggleSound,
+      playNewMessageSound,
+      playNewOrderSound,
+      toggleNotifications,
+      markAllNotificationsRead,
+      handleNotifClick,
+      toggleChatDrawer,
+      setChatSenderRole,
+      selectChatThread,
+      sendQuickChatPrompt,
+      handleChatSubmit,
+      openModal,
+      closeModal
+    });
+
+    updateSoundUI();
+    renderAZButtons();
+    renderCatalog();
+    renderNotifications();
+    updateChatAuthGate();
+    initFirebaseAndSync();
+  </script>
+</body>
+</html>
