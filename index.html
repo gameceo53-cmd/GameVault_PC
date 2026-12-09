@@ -547,6 +547,63 @@
             <span>✓ Repeat UK Customer • ~20 Games Purchased</span>
           </div>
         </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs flex items-center justify-center">N</div>
+              <div>
+                <div class="text-xs font-bold text-white">Noah_Playz</div>
+                <div class="text-[10px] text-slate-500">First-Time Buyer • $2.99 Total</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "First time buying here and I'm honestly impressed. Really polite and helpful communication in Live Chat, and the 2-day hold gave me complete peace of mind."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified First Order</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs flex items-center justify-center">Z</div>
+              <div>
+                <div class="text-xs font-bold text-white">Zayn_GG</div>
+                <div class="text-[10px] text-slate-500">Polygon USDT • $2.99 Total</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Best gaming website I've used so far. Good communication, straight to the point, and got my game in chat right after paying."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified GameVault_PCc Order</span>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl bg-[#0b0e14] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center">E</div>
+              <div>
+                <div class="text-xs font-bold text-white">Ethan_PC</div>
+                <div class="text-[10px] text-slate-500">New Customer • Binance BEP20</div>
+              </div>
+            </div>
+            <span class="text-amber-400 text-xs">★★★★★</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            "Was new to crypto checkout, asked in chat and they guided me nicely. Super smooth and zero hidden fees."
+          </p>
+          <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span>✓ Verified GameVault_PCc Order</span>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -787,9 +844,11 @@
           </p>
         </div>
 
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-slate-300">2. Optional TX Hash or Telegram/Discord Handle (for instant delivery ticket)</label>
-          <input id="checkoutTxInput" type="text" placeholder="e.g. 0xabc123... or @YourTag (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs space-y-1">
+          <div class="font-bold text-emerald-300">2. Instant Handover via Live Chat</div>
+          <p class="text-[11px] text-slate-200 leading-relaxed">
+            No extra steps required before paying. Once your payment is sent, come straight to <strong>Live Chat</strong> to claim your game. Please allow a brief wait if traffic is high, and keep in mind your <strong>2-Day Hold</strong> coverage stays active.
+          </p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -1858,7 +1917,7 @@
       currentCheckoutGame = game;
       document.getElementById('checkoutGameTitle').textContent = game.title;
       document.getElementById('checkoutThumb').src = (game.images && game.images[0]) || '';
-      document.getElementById('checkoutTxInput').value = '';
+      const txEl = document.getElementById('checkoutTxInput'); if (txEl) txEl.value = '';
       selectPaymentRail(selectedRail);
       renderWalletQrSvg();
       openModal('checkoutModal');
@@ -1884,7 +1943,7 @@
         };
         document.getElementById('checkoutGameTitle').textContent = currentCheckoutGame.title;
         document.getElementById('checkoutThumb').src = currentCheckoutGame.images[0];
-        document.getElementById('checkoutTxInput').value = '';
+        const txEl = document.getElementById('checkoutTxInput'); if (txEl) txEl.value = '';
         selectPaymentRail(selectedRail);
         renderWalletQrSvg();
         openModal('checkoutModal');
@@ -1968,7 +2027,7 @@
         toggleChatDrawer(true);
         return;
       }
-      const tx = document.getElementById('checkoutTxInput').value.trim() || 'Pending TX Verification';
+      const txEl = document.getElementById('checkoutTxInput'); const tx = (txEl && txEl.value.trim()) || 'Live Chat Handover';
 
       playNewOrderSound();
 
